@@ -330,6 +330,33 @@ button.ghost:hover { border-color: var(--teal) }
 @media (max-width: 640px) { .steps { grid-template-columns: 1fr } }
 footer.fine { color: var(--muted); font-size: .8rem }
 
+/* ---------- story, search, movers */
+.storycard { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); overflow: hidden; border-left: 4px solid var(--teal) }
+@media (max-width: 900px) { .storycard { grid-template-columns: 1fr } }
+.story-main { padding: 16px 20px; display: grid; gap: 6px; align-content: start }
+.story-main p { margin: 0; font-size: 1rem; line-height: 1.6; max-width: 80ch; text-wrap: pretty }
+.story-main p b { font-family: var(--f-num); font-weight: 600 }
+.story-side { background: var(--panel-2); border-left: 1px solid var(--line); padding: 16px 18px; display: grid; gap: 8px; align-content: start }
+@media (max-width: 900px) { .story-side { border-left: 0; border-top: 1px solid var(--line) } }
+.alerts { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: .84rem; max-height: 230px; overflow-y: auto }
+.alerts li { display: grid; grid-template-columns: 18px 1fr; gap: 6px; align-items: start }
+.alerts li::before { content: "•"; font-weight: 700; text-align: center }
+.alerts li.up::before { content: "▲"; color: var(--up); font-size: .72rem; padding-top: 3px }
+.alerts li.down::before { content: "▼"; color: var(--down); font-size: .72rem; padding-top: 3px }
+.alerts li.warn::before { content: "!"; color: var(--warn-ink) }
+.alerts li small { color: var(--muted); font-weight: 600; margin-right: 4px }
+.searchcard { border-left: 4px solid var(--gold) }
+mark { background: var(--gold-soft); color: inherit; border-radius: 3px; padding: 0 1px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 60%, transparent) }
+.star { background: none; border: 0; cursor: pointer; font-size: 1.05rem; color: var(--muted); padding: 0 4px; line-height: 1 }
+.star.on { color: var(--gold) } .star:focus-visible { outline: 2px solid var(--teal) }
+.monthgrp { display: contents }
+.mlabel { font-size: .7rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 6px 4px 0; flex-basis: 100% }
+.mlabel:first-child { padding-top: 0 }
+.fchip .wk { font-family: var(--f-num); font-size: .7rem; color: var(--muted) }
+table.tgt input { width: 110px; text-align: right; font-family: var(--f-num) }
+table.tgt td { vertical-align: middle }
+.cmp-up { color: var(--up) } .cmp-down { color: var(--down) }
+
 /* ---------- toast */
 .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 80; background: var(--navy); color: #fff; border-radius: 10px; padding: 10px 16px; font-size: .88rem; box-shadow: 0 10px 30px rgba(0,0,0,.25); max-width: calc(100vw - 32px) }
 .busy { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(10, 16, 28, .25) }
@@ -347,6 +374,8 @@ footer.fine { color: var(--muted); font-size: .8rem }
     <div class="nav" role="tablist" aria-label="Views">
       <button type="button" data-view="live" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Live report</button>
       <button type="button" data-view="forecast"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>Forecast</button>
+      <button type="button" data-view="automation"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Automation<span class="count" id="navAuto" hidden>on</span></button>
+      <button type="button" data-view="targets"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Targets</button>
       <button type="button" data-view="reports"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg>Excel reports</button>
       <button type="button" data-view="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History<span class="count" id="navHist">0</span></button>
     </div>
@@ -363,6 +392,7 @@ footer.fine { color: var(--muted); font-size: .8rem }
         <div><h1>Live report</h1><p id="lvSub">Drop any Transact export to see it live: Blue Wall, Harvest, cafes or any other location, with or without costs.</p></div>
         <div class="actions">
           <button class="btn ghost" id="lvPdf" type="button" disabled><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>PDF summary</button>
+          <button class="btn ghost" id="lvPeriod" type="button" hidden title="Merge every loaded export into one weekly / monthly / yearly workbook"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Period report</button>
           <button class="btn primary" id="lvXlsx" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Excel</button>
         </div>
       </div>
@@ -400,12 +430,24 @@ footer.fine { color: var(--muted); font-size: .8rem }
                 <div class="scroller" id="fbLocsList"></div></div></div>
             <div class="pop" id="fbRcPop" hidden><button class="chip" type="button" id="fbRcBtn" aria-expanded="false" aria-controls="fbRc"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span id="fbRcTxt">All revenue centers</span></button>
               <div class="panel" id="fbRc" hidden><div class="linkrow"><button class="link" type="button" data-all="rcs">Select all</button><button class="link" type="button" data-none="rcs">Clear</button></div><div class="scroller" id="fbRcList"></div></div></div>
+            <div class="pop"><button class="chip" type="button" id="fbCmpBtn" aria-expanded="false" aria-controls="fbCmp"><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"/></svg><span id="fbCmpTxt">Compare: off</span></button>
+              <div class="panel" id="fbCmp" hidden><p class="hint">Compare what’s on screen with another period. Same locations, revenue centers and search.</p><div class="scroller" id="fbCmpList"></div></div></div>
             <div class="seg" id="fbMetric" role="group" aria-label="Measure"></div>
             <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
               <input id="fbSearch" type="search" placeholder="Search items by name or item #" aria-label="Search items" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fbSugg">
               <div class="sugg" id="fbSugg" role="listbox" hidden></div></div>
           </div>
 
+          <div class="card2 storycard" id="lvStory">
+            <div class="story-main"><span class="eyebrow">In short</span><p id="stText">…</p></div>
+            <div class="story-side" id="stSide"><span class="eyebrow">Worth a look</span><ul class="alerts" id="stAlerts"></ul></div>
+          </div>
+          <div class="card2 searchcard" id="lvSearchCard" hidden>
+            <div class="bd" style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between">
+              <div><span class="eyebrow">Search</span><div id="srText" style="font-weight:600"></div><div class="hint" id="srHelp">Tip: several words must all match · use | for either · -word to leave out · "exact phrase" · * wildcard · loc:, cat:, rc: to search a field</div></div>
+              <div class="actions"><button class="btn ghost" type="button" id="srWatch">☆ Watch these items</button><button class="btn ghost" type="button" id="srPdf">PDF</button><button class="btn ghost" type="button" id="srXlsx">Excel</button><button class="link" type="button" id="srClear">Clear search</button></div>
+            </div>
+          </div>
           <div class="kpis" id="lvKpis"></div>
 
           <div class="charts">
@@ -421,6 +463,11 @@ footer.fine { color: var(--muted); font-size: .8rem }
             <div class="more" id="lvMore" hidden></div>
           </div>
 
+          <div class="twocol" id="lvMoversRow" hidden>
+            <div class="card2"><div class="hd"><h2 id="mvT">Biggest movers</h2><span class="sub" id="mvS"></span></div><div class="bd" style="padding-top:8px"><table class="mini" id="mvTable"></table></div></div>
+            <div class="card2"><div class="hd"><h2>Watchlist</h2><span class="sub">items you starred</span></div><div class="bd" style="padding-top:8px" id="wlBox"></div></div>
+          </div>
+          <div class="card2" id="lvWatchOnly" hidden><div class="hd"><h2>Watchlist</h2><span class="sub">items you starred</span></div><div class="bd" style="padding-top:8px" id="wlBox2"></div></div>
           <div class="twocol">
             <details class="card2 fold" id="dqFold" open><summary><span>Data checks <span class="badges" id="dqBadges"></span></span></summary><div class="bd"><div class="flags" id="dqFlags"></div></div></details>
             <details class="card2 fold"><summary>Location &amp; revenue center names</summary><div class="bd" style="display:grid;gap:10px">
@@ -466,6 +513,43 @@ footer.fine { color: var(--muted); font-size: .8rem }
         <div class="card2"><div class="hd"><h2 id="fcPrepT">Prep list</h2><select class="text" id="fcPrepLoc" style="width:auto" aria-label="Prep list location"></select></div><div class="bd" style="padding:8px 0 0"><div class="tscroll"><table class="data" id="fcPrep"></table></div></div></div>
         <p class="note" id="fcNote"></p>
       </div>
+    </section>
+
+    <!-- ================= AUTOMATION ================= -->
+    <section class="view" id="view-automation" hidden>
+      <div class="pagehead">
+        <div><h1>Automation</h1><p>Connect the folder your Transact exports land in. Every time the app is open, it checks for new files, builds the reports and saves them next to your exports.</p></div>
+        <div class="actions"><button class="btn ghost" id="auRun" type="button" disabled><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Check now</button>
+          <button class="btn primary" id="auConnect" type="button"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg>Connect a folder</button></div>
+      </div>
+      <div class="note" id="auUnsupported" hidden>Folder automation needs Chrome or Microsoft Edge on a computer (it isn’t available inside Claude or on phones). Open the GitHub link in Chrome or Edge, or install it as an app.</div>
+      <div class="statgrid">
+        <div class="card2"><div class="hd"><h2>Folder</h2><span class="sub" id="auState">not connected</span></div><div class="bd" style="display:grid;gap:12px">
+          <div class="bignum" id="auFolder" style="font-size:1.4rem">No folder yet</div>
+          <p class="hint" id="auFolderHint">Pick the folder where exports are saved, such as a OneDrive folder that Transact emails go to, or your Downloads. Reports go into a <b>Reports</b> folder inside it, sorted by month.</p>
+          <div class="kpis" id="auKpis"></div>
+        </div></div>
+        <div class="card2"><div class="hd"><h2>What to build</h2></div><div class="bd opts" id="auOpts">
+          <label class="toggle"><input type="checkbox" data-opt="daily" checked> Daily Excel reports (Morning, Evening, Sales &amp; Margin)</label>
+          <label class="toggle"><input type="checkbox" data-opt="pdf" checked> A PDF summary for each day</label>
+          <label class="toggle"><input type="checkbox" data-opt="weekly" checked> Weekly report once a week is complete (after Friday)</label>
+          <label class="toggle"><input type="checkbox" data-opt="monthly" checked> Monthly report once a month is complete</label>
+          <label class="toggle"><input type="checkbox" data-opt="history" checked> Remember every day for forecasting</label>
+          <label class="toggle"><input type="checkbox" data-opt="forecast"> Next week’s forecast every Friday</label>
+          <label class="f" style="display:grid;gap:5px;font-size:.8rem;color:var(--muted);font-weight:600">Check for new files<select class="text" id="auEvery"><option value="5">every 5 minutes while open</option><option value="15">every 15 minutes while open</option><option value="60">every hour while open</option><option value="0">only when I click Check now</option></select></label>
+        </div></div>
+      </div>
+      <div class="card2"><div class="hd"><h2>Activity</h2><span class="sub">newest first</span></div><div class="bd" style="padding:8px 0 0"><div class="tscroll" style="max-height:420px"><table class="data" id="auLog"></table></div></div></div>
+    </section>
+
+    <!-- ================= TARGETS ================= -->
+    <section class="view" id="view-targets" hidden>
+      <div class="pagehead">
+        <div><h1>Targets</h1><p>Set a monthly sales target for each location, or one total. Reports, PDFs and the forecast show actual vs target and pace (targets are spread over the Monday–Friday trading days).</p></div>
+        <div class="actions"><button class="btn ghost" id="tgAddMonth" type="button">+ Add month</button><button class="btn primary" id="tgSave" type="button" disabled>Save targets</button></div>
+      </div>
+      <div class="kpis" id="tgKpis"></div>
+      <div class="card2"><div class="hd"><h2>Monthly targets</h2><span class="sub">leave blank for no target</span></div><div class="bd" style="padding:8px 0 0"><div class="tscroll"><table class="data tgt" id="tgTable"></table></div></div></div>
     </section>
 
     <!-- ================= EXCEL REPORTS (built-in report formats) ================= -->
@@ -747,8 +831,48 @@ footer.fine { color: var(--muted); font-size: .8rem }
   const venueOf = (l) => (l === 'Harvest' || l === 'Harvest Scannables') ? 'Harvest' : BW.has(l) ? 'Blue Wall' : CAFES.has(l) ? 'Cafes' : 'Other';
   const VENUES = ['Blue Wall', 'Cafes', 'Harvest', 'Other'];
   const METRICS = [['sales', 'Sales'], ['units', 'Units'], ['avg', 'Avg price'], ['addon', 'Add-ons'], ['cost', 'Cost'], ['profit', 'Profit'], ['margin', 'Margin']];
-  const GROUPS = [['location', 'Location'], ['rc', 'Revenue center'], ['item', 'Item'], ['category', 'Category'], ['group', 'Menu group'], ['day', 'Day & shift'], ['venue', 'Venue']];
+  const GROUPS = [['location', 'Location'], ['rc', 'Revenue center'], ['item', 'Item'], ['category', 'Category'], ['group', 'Menu group'], ['day', 'Export'], ['week', 'Week'], ['month', 'Month'], ['year', 'Year'], ['venue', 'Venue']];
   const COSTM = new Set(['cost', 'profit', 'margin']);
+  const VIEWS = ['live', 'forecast', 'automation', 'targets', 'reports', 'history'];
+  const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // ---------------------------------------------------------------- pattern search (same rules as the Excel/PDF engine)
+  function parseQuery(q) {
+    q = (q || '').trim(); if (!q) return [];
+    const out = [];
+    for (const g of q.split(/\s+\|\s+|\s+OR\s+|\|/)) {
+      const terms = []; const re = /(-?)(?:(\w+):)?(?:"([^"]+)"|(\S+))/g; let m;
+      while ((m = re.exec(g))) {
+        const neg = m[1] === '-'; let field = (m[2] || '').toLowerCase(); let text = ((m[3] !== undefined ? m[3] : m[4]) || '').toLowerCase();
+        if (field && !['loc', 'cat', 'rc', 'grp', 'no', 'item'].includes(field)) { text = field + ':' + text; field = ''; }
+        if (!text) continue;
+        let test, rx = null;
+        if (/[*?]/.test(text)) { rx = new RegExp(text.replace(/[.+^${}()[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.')); test = (s) => rx.test(s); }
+        else test = (s) => s.includes(text);
+        terms.push({ neg, field, test, text, rx });
+      }
+      if (terms.length) out.push(terms);
+    }
+    return out;
+  }
+  function rowMatch(r, pq, rc) {
+    if (!pq.length) return true;
+    const f = { item: r[5].toLowerCase(), no: String(r[4]).toLowerCase(), loc: r[1].toLowerCase(), cat: r[2].toLowerCase(), grp: (r[3] || '').toLowerCase(), rc: (rc || '').toLowerCase() };
+    return pq.some((terms) => terms.every((t) => { const hit = t.field ? t.test(f[t.field]) : (t.test(f.item) || t.test(f.no)); return hit !== t.neg; }));
+  }
+  function highlight(text, pq) {
+    // wraps every matched piece of the item name in <mark>
+    const lower = text.toLowerCase(); const marks = [];
+    for (const terms of pq) for (const t of terms) { if (t.neg || (t.field && t.field !== 'item')) continue;
+      if (t.rx) { const g = new RegExp(t.rx.source, 'g'); let m; while ((m = g.exec(lower)) && m[0]) marks.push([m.index, m.index + m[0].length]); }
+      else { let i = lower.indexOf(t.text); while (i >= 0) { marks.push([i, i + t.text.length]); i = lower.indexOf(t.text, i + 1); } } }
+    if (!marks.length) return document.createTextNode(text);
+    marks.sort((a, b) => a[0] - b[0]); const merged = [];
+    for (const m of marks) { const l = merged.at(-1); if (l && m[0] <= l[1]) l[1] = Math.max(l[1], m[1]); else merged.push([...m]); }
+    const frag = document.createDocumentFragment(); let p = 0;
+    for (const [a, b] of merged) { if (a > p) frag.append(text.slice(p, a)); frag.append(el('mark', '', text.slice(a, b))); p = b; }
+    if (p < text.length) frag.append(text.slice(p)); return frag;
+  }
   let E = null;
 
   // ---------------------------------------------------------------- small UI helpers
@@ -766,8 +890,8 @@ footer.fine { color: var(--muted); font-size: .8rem }
   // ---------------------------------------------------------------- history store (IndexedDB, this browser only)
   const Store = {
     db: null, mem: new Map(), ok: true,
-    open() { return new Promise((res) => { try { const r = indexedDB.open('sales-report-studio', 1);
-      r.onupgradeneeded = () => r.result.createObjectStore('records', { keyPath: 'id' });
+    open() { return new Promise((res) => { try { const r = indexedDB.open('sales-report-studio', 2);
+      r.onupgradeneeded = () => { const db = r.result; if (!db.objectStoreNames.contains('records')) db.createObjectStore('records', { keyPath: 'id' }); if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv'); };
       r.onsuccess = () => { this.db = r.result; res(); }; r.onerror = () => { this.ok = false; res(); };
     } catch (e) { this.ok = false; res(); } }); },
     tx(mode) { return this.db.transaction('records', mode).objectStore('records'); },
@@ -781,6 +905,8 @@ footer.fine { color: var(--muted); font-size: .8rem }
       else await new Promise((res) => { const t = this.db.transaction('records', 'readwrite'); const s = t.objectStore('records'); put.forEach((r) => s.put(r)); t.oncomplete = res; t.onerror = res; });
       return { added, updated };
     },
+    kvGet(k) { if (!this.db) return Promise.resolve(this.mem.get('kv:' + k)); return new Promise((res) => { try { const q = this.db.transaction('kv', 'readonly').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); } catch (e) { res(undefined); } }); },
+    kvSet(k, v) { if (!this.db) { this.mem.set('kv:' + k, v); return Promise.resolve(); } return new Promise((res) => { try { const t = this.db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = res; } catch (e) { res(); } }); },
     async delWhere(fn) { const ids = (await this.all()).filter(fn).map((r) => r.id);
       if (!this.db) ids.forEach((i) => this.mem.delete(i));
       else await new Promise((res) => { const t = this.db.transaction('records', 'readwrite'); const s = t.objectStore('records'); ids.forEach((i) => s.delete(i)); t.oncomplete = res; t.onerror = res; });
@@ -797,18 +923,22 @@ footer.fine { color: var(--muted); font-size: .8rem }
   // ---------------------------------------------------------------- navigation
   function show(view) {
     for (const b of document.querySelectorAll('[data-view]')) b.toggleAttribute('aria-current', b.dataset.view === view), b.dataset.view === view && b.setAttribute('aria-current', 'page');
-    for (const v of ['live', 'forecast', 'reports', 'history']) $('view-' + v).hidden = v !== view;
+    for (const v of VIEWS) $('view-' + v).hidden = v !== view;
     try { history.replaceState(null, '', view === 'live' ? location.pathname + location.search : '#' + view); } catch (e) {}
     if (view === 'forecast') fcStatus();
     if (view === 'history') renderHistory();
+    if (view === 'targets') renderTargets();
+    if (view === 'automation') Auto.render();
     if (view === 'live') setTimeout(() => charts.forEach((c) => c.resize()), 0);
   }
   for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => show(b.dataset.view);
-  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); show(['forecast', 'reports', 'history'].includes(h) ? h : 'live'); });
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); show(VIEWS.includes(h) ? h : 'live'); });
 
   // ================================================================ LIVE REPORT
   const S = { files: [], cost: null, bad: [], costOverride: null, data: null, fids: new Set(), locs: new Set(), metric: 'sales', group: 'location',
-              q: '', sort: null, sortDir: -1, showAll: false, seq: 0, mapping: LS.get('sr_locmap', {}), rcmap: LS.get('sr_rcmap', {}), rcs: new Set(), pending: [], lastFiles: {} };
+              q: '', sort: null, sortDir: -1, showAll: false, seq: 0, mapping: LS.get('sr_locmap', {}), rcmap: LS.get('sr_rcmap', {}), rcs: new Set(), pending: [], lastFiles: {}, cmp: null, pq: [] };
+  const Watch = { get: () => new Set(LS.get('srs_watch', [])), set: (s) => LS.set('srs_watch', [...s]) };
+  const Targets = { get: () => LS.get('srs_targets', {}), set: (t) => LS.set('srs_targets', t) };
   $('lvRemember').checked = LS.get('srs_remember', true);
   $('lvRemember').onchange = (e) => LS.set('srs_remember', e.target.checked);
 
@@ -869,13 +999,16 @@ footer.fine { color: var(--muted); font-size: .8rem }
 
   // ---------- aggregation (identical to the Excel export)
   const fileById = (id) => S.data.files.find((f) => f.id === id);
+  function curFids() { return S.cmp ? S.cmp.cur : S.fids; }
   function rowsInView(opts = {}) {
     if (!S.data) return [];
-    const q = opts.ignoreSearch ? '' : S.q.trim().toLowerCase();
-    const okF = new Set(S.data.files.filter((f) => S.fids.has(f.id) && S.rcs.has(f.rc)).map((f) => f.id));
-    return S.data.rows.filter((r) => okF.has(r[0]) && S.locs.has(r[1]) && (!q || r[5].toLowerCase().includes(q) || String(r[4]).toLowerCase().includes(q)));
+    const pq = opts.ignoreSearch ? [] : S.pq;
+    const fids = opts.fids || curFids();
+    const okF = new Map(S.data.files.filter((f) => fids.has(f.id) && S.rcs.has(f.rc)).map((f) => [f.id, f.rc]));
+    return S.data.rows.filter((r) => okF.has(r[0]) && S.locs.has(r[1]) && rowMatch(r, pq, okF.get(r[0])));
   }
-  function keyOf(r, g = S.group) { return { location: r[1], item: r[5], category: r[2], group: r[3] || '(none)', day: fileById(r[0]).label, venue: venueOf(r[1]), rc: fileById(r[0]).rc }[g]; }
+  const baseRows = (opts = {}) => (S.cmp ? rowsInView(Object.assign({}, opts, { fids: S.cmp.base })) : null);
+  function keyOf(r, g = S.group) { const f = fileById(r[0]); return { location: r[1], item: r[5], category: r[2], group: r[3] || '(none)', day: f.label, venue: venueOf(r[1]), rc: f.rc, week: f.week_label, month: f.month_label, year: f.year }[g]; }
   function agg(rows) {
     const t = { sales: 0, units: 0, addon: 0, cost: 0, profit: 0, costed: 0, n: rows.length };
     for (const r of rows) {
@@ -903,6 +1036,7 @@ footer.fine { color: var(--muted); font-size: .8rem }
     const fs = S.data.files; const first = [...fs].sort((a, b) => a.sort.localeCompare(b.sort))[0], last = [...fs].sort((a, b) => a.sort.localeCompare(b.sort)).at(-1);
     const nrc = new Set(fs.map((f) => f.rc)).size;
     $('lvSub').textContent = `${plural(fs.length, 'export')} · ${periodText(fs)} · ${plural(S.data.locations.length, 'location')}${nrc > 1 ? ' · ' + plural(nrc, 'revenue center') : ''}`;
+    $('lvPeriod').hidden = !(new Set(fs.map((f) => f.week)).size > 1 || fs.some((f) => ['Week', 'Month', 'Year'].includes(f.shift)) && fs.length > 1);
     renderStrip(); renderFilters(); renderView(); renderFlags(); renderMap(); renderColPick();
   }
   function renderStrip() {
@@ -912,14 +1046,22 @@ footer.fine { color: var(--muted); font-size: .8rem }
       c.append(el('span', 'k' + (kind === 'cost list' ? ' cost' : ''), kind), el('b', '', label));
       if (conv !== undefined) { const xb = el('button', 'xl', 'xlsx'); xb.type = 'button'; xb.title = 'Download this export as an Excel table'; xb.setAttribute('aria-label', 'Download ' + f.name + ' as Excel'); xb.onclick = () => convertFile(conv); c.append(xb); }
       const x = el('button', '', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + f.name); x.onclick = onx; c.append(x); return c; };
-    for (const f of S.files) { const i = byName.get(f.name);
+    const sorted = [...S.files].sort((a, b) => ((byName.get(a.name)?.sort) || '').localeCompare((byName.get(b.name)?.sort) || ''));
+    const months = new Set(sorted.map((f) => byName.get(f.name)?.month_label).filter(Boolean));
+    let lastM = null;
+    for (const f of sorted) { const i = byName.get(f.name);
+      if (months.size > 1 && i && i.month_label !== lastM) { lastM = i.month_label; const n = sorted.filter((g) => byName.get(g.name)?.month_label === lastM).length;
+        box.append(el('span', 'mlabel', `${lastM} · ${plural(n, 'export')}`)); }
       const kind = (f.ext === 'pdf' ? 'pdf · ' : '') + (/with Cost/.test(f.detail || '') ? 'with cost' : 'sales');
       const rcs = i && new Set(S.data.files.map((x) => x.rc)).size > 1 ? i.rc + ' · ' : '';
-      box.append(chip(f, kind, i ? `${rcs}${i.label} · ${money0(i.sales)}` : f.label, async () => { S.files = S.files.filter((g) => g !== f); await reload(); }, i && !i.reconciled, i ? i.id : undefined)); }
+      const wk = i && i.day !== i.end ? `${i.week_label}${i.crosses ? '*' : ''} · ` : '';
+      const c = chip(f, kind, i ? `${rcs}${wk}${i.label} · ${money0(i.sales)}` : f.label, async () => { S.files = S.files.filter((g) => g !== f); await reload(); }, i && !i.reconciled, i ? i.id : undefined);
+      if (i && i.crosses) c.title = `${f.name}\nCrosses two months; counted in ${i.month_label} (most of its days).`;
+      box.append(c); }
     if (S.cost) box.append(chip(S.cost, 'cost list', S.data?.cost?.ok ? `${S.cost.name} · ${S.data.cost.entries} costs` : S.cost.name, async () => { S.cost = null; S.costOverride = null; await reload(); }));
     for (const f of S.bad) box.append(chip(f, 'not read', f.name, () => { S.bad = S.bad.filter((g) => g !== f); renderStrip(); }, true));
     const add = el('label', 'dropmini'); add.htmlFor = 'lvIn2';
-    const inp = el('input', 'sr-file'); inp.type = 'file'; inp.id = 'lvIn2'; inp.multiple = true; inp.accept = '.xls,.xlsx,.csv';
+    const inp = el('input', 'sr-file'); inp.type = 'file'; inp.id = 'lvIn2'; inp.multiple = true; inp.accept = '.xls,.xlsx,.csv,.pdf';
     inp.onchange = (e) => { addFiles(e.target.files); e.target.value = ''; };
     add.append(inp, document.createTextNode('+ Add files'));
     wireDrop(add, addFiles);
@@ -963,7 +1105,11 @@ footer.fine { color: var(--muted); font-size: .8rem }
     const multiRc = new Set(d.files.map((f) => f.rc)).size > 1;
     seg($('fbMetric'), METRICS, S.metric, (k) => { S.metric = k; S.sort = null; renderFilters(); renderView(); }, (k) => COSTM.has(k) && !d.has_cost);
     if (S.group === 'rc' && !multiRc) S.group = 'location';
-    seg($('fbGroup'), GROUPS.filter(([k]) => k !== 'rc' || multiRc), S.group, (k) => { S.group = k; S.sort = null; S.showAll = false; renderFilters(); renderTable(rowsInView()); });
+    const nd = (k) => new Set(d.files.map((f) => f[k])).size;
+    const show = (k) => k === 'rc' ? multiRc : k === 'week' ? nd('week') > 1 : k === 'month' ? nd('month') > 1 : k === 'year' ? nd('year') > 1 : true;
+    if (!show(S.group)) S.group = 'location';
+    renderCmp();
+    seg($('fbGroup'), GROUPS.filter(([k]) => show(k)), S.group, (k) => { S.group = k; S.sort = null; S.showAll = false; renderFilters(); renderTable(rowsInView()); });
   }
   function renderLocList() {
     const d = S.data; const list = locMatches(); const box = $('fbLocsList'); box.replaceChildren();
@@ -1001,13 +1147,40 @@ footer.fine { color: var(--muted); font-size: .8rem }
   });
   let fT; function filtersChanged() { clearTimeout(fT); fT = setTimeout(() => { renderFilters(); renderView(); }, 60); }
 
+  // ---------- compare
+  function unitsOf(fs, k) { const m = new Map(); for (const f of fs) { const key = f[k]; if (!m.has(key)) m.set(key, { key, label: k === 'week' ? f.week_label : k === 'month' ? f.month_label : f.label, ids: [], sort: f.sort }); m.get(key).ids.push(f.id); } return [...m.values()].sort((a, b) => a.sort.localeCompare(b.sort)); }
+  function autoCompare() {
+    const fs = S.data.files.filter((f) => S.fids.has(f.id));
+    for (const k of ['month', 'week', 'id']) { const us = unitsOf(fs, k); if (us.length >= 2) { const a = us.at(-2), b = us.at(-1); return { base: new Set(a.ids), cur: new Set(b.ids), label: a.label, curLabel: b.label, mode: 'auto' }; } }
+    return null;
+  }
+  function renderCmp() {
+    const box = $('fbCmpList'); box.replaceChildren(); const fs = S.data.files;
+    const opt = (label, sub, on, fn) => { const b = el('button', 'chk'); b.type = 'button'; b.style.cssText = 'grid-template-columns:1fr auto;text-align:left;border:0;background:none;width:100%;font:inherit;color:inherit';
+      b.append(el('span', '', (on ? '● ' : '○ ') + label), el('span', 'v', sub || '')); b.onclick = () => { fn(); popToggle($('fbCmpBtn'), $('fbCmp'), false); filtersChanged(); }; return b; };
+    box.append(opt('Off', '', !S.cmp, () => { S.cmp = null; }));
+    const a = (() => { const x = S.cmp; S.cmp = null; const r = autoCompare(); S.cmp = x; return r; })();
+    if (a) box.append(opt(`Latest vs previous: ${a.curLabel} vs ${a.label}`, 'auto', S.cmp && S.cmp.mode === 'auto', () => { S.cmp = autoCompare(); }));
+    for (const [k, name] of [['month', 'Months'], ['week', 'Weeks'], ['id', 'Exports']]) {
+      const us = unitsOf(fs, k); if (us.length < 2) continue;
+      box.append(el('div', 'grp', `Compare with a ${name.toLowerCase().slice(0, -1)}`));
+      for (const u of us) box.append(opt(u.label, money0(fs.filter((f) => u.ids.includes(f.id)).reduce((t, f) => t + f.sales, 0)), S.cmp && S.cmp.mode === k + ':' + u.key, () => {
+        const base = new Set(u.ids); const cur = new Set([...S.fids].filter((i) => !base.has(i)));
+        S.cmp = cur.size ? { base, cur, label: u.label, curLabel: 'the rest of the selection', mode: k + ':' + u.key } : null;
+        if (!cur.size) toast('Select other days or weeks too, so there is something to compare with ' + u.label + '.'); }));
+    }
+    if (box.children.length === 1) box.append(el('p', 'hint', 'Load two or more exports (days, weeks or months) to compare them. A single day is compared with the same weekday in History automatically.'));
+    $('fbCmpTxt').textContent = S.cmp ? `vs ${S.cmp.label}` : 'Compare: off';
+  }
+  $('fbCmpBtn').onclick = (e) => { e.stopPropagation(); popToggle($('fbCmpBtn'), $('fbCmp')); };
+
   // ---------- search with suggestions
   let suggIdx = -1, suggItems = [];
   function closeSugg() { $('fbSugg').hidden = true; $('fbSearch').setAttribute('aria-expanded', 'false'); suggIdx = -1; }
   function openSugg() {
-    const q = $('fbSearch').value.trim().toLowerCase(); if (!q || !S.data) { closeSugg(); return; }
-    const m = new Map();
-    for (const r of rowsInView({ ignoreSearch: true })) { if (!r[5].toLowerCase().includes(q) && !String(r[4]).toLowerCase().includes(q)) continue;
+    const q = $('fbSearch').value.trim(); if (!q || !S.data) { closeSugg(); return; }
+    const pq = parseQuery(q); const m = new Map(); const rcOf = new Map(S.data.files.map((f) => [f.id, f.rc]));
+    for (const r of rowsInView({ ignoreSearch: true })) { if (!rowMatch(r, pq, rcOf.get(r[0]))) continue;
       const x = m.get(r[5]) || { name: r[5], sales: 0, units: 0, locs: new Set(), nos: new Set() }; x.sales += r[7]; x.units += r[6]; x.locs.add(r[1]); if (r[4]) x.nos.add(r[4]); m.set(r[5], x); }
     suggItems = [...m.values()].sort((a, b) => b.sales - a.sales);
     const box = $('fbSugg'); box.replaceChildren();
@@ -1015,13 +1188,15 @@ footer.fine { color: var(--muted); font-size: .8rem }
     else {
       const all = el('button', 'all', `Show all ${suggItems.length} match${suggItems.length > 1 ? 'es' : ''} in the table`); all.type = 'button'; all.onclick = () => applySearch(); box.append(all);
       suggItems.slice(0, 8).forEach((x, i) => { const b = el('button'); b.type = 'button'; b.setAttribute('role', 'option'); b.dataset.i = i;
-        b.append(el('b', '', x.name), el('span', 'num', money0(x.sales)), el('small', '', `${[...x.locs].slice(0, 3).join(', ')}${x.locs.size > 3 ? ' +' + (x.locs.size - 3) : ''} · ${num(x.units)} sold${x.nos.size ? ' · #' + [...x.nos][0] : ''}`));
+        const nb = el('b'); nb.append(highlight(x.name, pq));
+        b.append(nb, el('span', 'num', money0(x.sales)), el('small', '', `${[...x.locs].slice(0, 3).join(', ')}${x.locs.size > 3 ? ' +' + (x.locs.size - 3) : ''} · ${num(x.units)} sold${x.nos.size ? ' · #' + [...x.nos][0] : ''}`));
         b.onclick = () => { closeSugg(); openItem(x.name); }; box.append(b); });
     }
     box.hidden = false; $('fbSearch').setAttribute('aria-expanded', 'true');
   }
-  function applySearch() { S.q = $('fbSearch').value; S.showAll = false; if (S.q && S.group !== 'item') S.group = 'item'; closeSugg(); renderFilters(); renderView(); }
-  let qT; $('fbSearch').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(() => { openSugg(); if (!$('fbSearch').value.trim() && S.q) { S.q = ''; renderView(); } }, 90); });
+  function applySearch() { S.q = $('fbSearch').value; S.pq = parseQuery(S.q); S.showAll = false; if (S.q && S.group !== 'item') S.group = 'item'; closeSugg(); renderFilters(); renderView(); }
+  function clearSearch() { $('fbSearch').value = ''; S.q = ''; S.pq = []; renderFilters(); renderView(); }
+  let qT; $('fbSearch').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(() => { openSugg(); if (!$('fbSearch').value.trim() && S.q) clearSearch(); }, 90); });
   $('fbSearch').addEventListener('keydown', (e) => {
     const opts = [...$('fbSugg').querySelectorAll('button[data-i]')];
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!opts.length) return; suggIdx = (suggIdx + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length; opts.forEach((o, i) => o.classList.toggle('on', i === suggIdx)); }
@@ -1033,7 +1208,7 @@ footer.fine { color: var(--muted); font-size: .8rem }
   const charts = new Map();
   function chart(id, cfg) { if (charts.has(id)) charts.get(id).destroy(); const c = new Chart($(id), cfg); charts.set(id, c); return c; }
   const valueLabels = { id: 'valueLabels', afterDatasetsDraw(c, _a, opts) {
-    if (!opts || !opts.fmt) return; const { ctx } = c; ctx.save(); ctx.font = '600 11px ' + css('--f-num'); ctx.fillStyle = css('--muted');
+    if (!opts || !opts.fmt) return; const { ctx } = c; ctx.save(); ctx.font = '600 11px ' + (css('--f-num') || 'monospace'); ctx.fillStyle = opts.color || css('--muted');
     c.data.datasets.forEach((ds, di) => { if (ds.type === 'line' || ds.noLabels) return; const meta = c.getDatasetMeta(di); if (meta.hidden) return;
       meta.data.forEach((bar, i) => { const v = ds.data[i]; if (v === null || v === undefined) return; const horiz = c.options.indexAxis === 'y';
         ctx.textAlign = horiz ? 'left' : 'center'; ctx.textBaseline = horiz ? 'middle' : 'bottom';
@@ -1069,9 +1244,11 @@ footer.fine { color: var(--muted); font-size: .8rem }
   }
   function renderView() {
     if (!S.data) return;
-    const rows = rowsInView(); const hasCost = !!S.data.has_cost; const t = agg(rows); const cmpI = S.q ? null : compareInfo();
+    const rows = rowsInView(); const hasCost = !!S.data.has_cost; const t = agg(rows);
+    const bR = baseRows(); const bT = bR ? agg(bR) : null;
+    const cmpI = bT ? { date: null, label: S.cmp.label, sales: bT.sales, units: bT.units } : (S.q ? null : compareInfo());
     const k = (lab, val, sub, cls, subcls) => { const d = el('div', 'kpi' + (cls ? ' ' + cls : '')); d.append(el('span', '', lab), el('b', '', val), el('em', subcls || '', sub || '')); return d; };
-    const ch = (cur, old) => { if (!old) return ['', '']; const p = cur / old - 1; return [`${p >= 0 ? '▲' : '▼'} ${Math.abs(p * 100).toFixed(1)}% vs ${dLabel(cmpI.date)}`, p >= 0 ? 'up' : 'down']; };
+    const ch = (cur, old) => { if (!old) return ['', '']; const p = cur / old - 1; return [`${p >= 0 ? '▲' : '▼'} ${Math.abs(p * 100).toFixed(1)}% vs ${cmpI.label || dLabel(cmpI.date)}`, p >= 0 ? 'up' : 'down']; };
     const [sS, sC] = cmpI ? ch(t.sales, cmpI.sales) : ['', ''];
     const [uS, uC] = cmpI ? ch(t.units, cmpI.units) : ['', ''];
     const cards = [k('Sales', money(t.sales), sS || `${num(new Set(rows.map((r) => r[1])).size)} location${new Set(rows.map((r) => r[1])).size === 1 ? '' : 's'}`, '', sC),
@@ -1080,9 +1257,77 @@ footer.fine { color: var(--muted); font-size: .8rem }
     if (hasCost) cards.push(k('Cost', money(t.cost), t.costed ? pct(t.cost / t.costed) + ' of costed sales' : '', 'cost'), k('Gross profit', money(t.profit), '', 'cost'),
       k('Margin', t.margin === null ? '–' : pct(t.margin), `${pct(t.coverage)} of sales have a cost`, 'cost'));
     else cards.push(k('Cost & margin', 'Add a cost list or a “with Cost” export', '', 'cost off'));
+    const tg = targetFor(rows);
+    if (tg) cards.push(k('vs target', pct(t.sales / tg), `${t.sales >= tg ? 'ahead by ' : 'short by '}${money0(Math.abs(t.sales - tg))} of ${money0(tg)}`, 'cost', t.sales >= tg ? 'up' : 'down'));
     $('lvKpis').replaceChildren(...cards);
-    renderCharts(rows); renderTable(rows);
+    // search card
+    $('lvSearchCard').hidden = !S.q;
+    if (S.q) { const n = new Set(rows.map((r) => r[5])).size;
+      $('srText').textContent = `${plural(n, 'item')} match “${S.q.trim()}” · ${money(t.sales)} sales · ${num(t.units)} sold · ${plural(new Set(rows.map((r) => r[1])).size, 'location')}`; }
+    renderCharts(rows); renderTable(rows, bR); renderMovers(rows, bR); renderStory();
   }
+  function targetFor(rows) {
+    const T = Targets.get(); if (!Object.keys(T).length) return null;
+    const fs = [...new Set(rows.map((r) => r[0]))].map(fileById); if (!fs.length || fs.some((f) => f.shift === 'Morning' || f.shift === 'Evening')) return null;
+    const locs = [...new Set(rows.map((r) => r[1]))]; const days = new Set();
+    for (const f of fs) { let d = new Date(f.day + 'T12:00:00'); const e = new Date(f.end + 'T12:00:00'); while (d <= e) { if (d.getDay() > 0 && d.getDay() < 6) days.add(d.toISOString().slice(0, 10)); d = new Date(d.getTime() + 864e5); } }
+    let tot = 0, any = false;
+    for (const d of days) { const ym = d.slice(0, 7); const tm = T[ym]; if (!tm) continue; const n = weekdaysIn(ym);
+      const per = locs.map((l) => tm[l]).filter((v) => v > 0); if (per.length) { tot += per.reduce((a, b) => a + b, 0) / n; any = true; } else if (tm.__total__) { tot += tm.__total__ / n; any = true; } }
+    return any ? tot : null;
+  }
+  function weekdaysIn(ym) { const [y, m] = ym.split('-').map(Number); let n = 0; for (let d = 1; d <= new Date(y, m, 0).getDate(); d++) { const w = new Date(y, m - 1, d).getDay(); if (w > 0 && w < 6) n++; } return n; }
+  function currentSel(extra = {}) {
+    const allL = S.locs.size === S.data.locations.length; const allR = S.rcs.size === new Set(S.data.files.map((f) => f.rc)).size;
+    const sel = { fids: [...curFids()], locs: allL ? [] : [...S.locs], rcs: allR ? [] : [...S.rcs], search: S.q.trim(), groupby: S.group, metric: S.metric, targets: Targets.get() };
+    if (S.cmp) sel.compare = { base: [...S.cmp.base], base_label: S.cmp.label };
+    else if (!S.q) { const ci = compareInfo(); if (ci) sel.hist_base = { sales: ci.sales, label: dLabel(ci.date) }; }
+    return Object.assign(sel, extra);
+  }
+  let stT;
+  function renderStory() {
+    clearTimeout(stT);
+    stT = setTimeout(() => {
+      if (!S.data || !E) return;
+      let st; try { st = JSON.parse(py('explore.story_json(_x)', { _x: JSON.stringify(currentSel()) })); } catch (e) { console.error(e); return; }
+      S.story = st;
+      const p = $('stText'); p.innerHTML = escH(st.summary).replace(/(-?\$[\d,]+(?:\.\d+)?|[+-]?\d+(?:\.\d+)?%)/g, '<b>$1</b>');
+      const ul = $('stAlerts'); ul.replaceChildren();
+      for (const a of st.alerts) { const li = el('li', a.level); li.append(el('small', '', a.area), document.createTextNode(a.text)); ul.append(li); }
+      if (!st.alerts.length) ul.append(el('li', '', S.cmp ? 'No big swings between the two periods.' : 'Nothing unusual. Pick something to compare with to see what changed.'));
+    }, 120);
+  }
+  function renderMovers(rows, bR) {
+    const w = Watch.get(); const hasW = w.size > 0;
+    $('lvMoversRow').hidden = !bR; $('lvWatchOnly').hidden = !!bR || !hasW;
+    if (bR) {
+      const a = groups(bR, 'item'), b = groups(rows, 'item'); const am = new Map(a.map((g) => [g.key, g])), bm = new Map(b.map((g) => [g.key, g]));
+      const keys = new Set([...am.keys(), ...bm.keys()]);
+      const d = [...keys].map((k) => ({ k, before: am.get(k)?.sales || 0, now: bm.get(k)?.sales || 0 })).map((x) => Object.assign(x, { d: x.now - x.before }));
+      const up = d.filter((x) => x.d > 0).sort((x, y) => y.d - x.d).slice(0, 6), dn = d.filter((x) => x.d < 0).sort((x, y) => x.d - y.d).slice(0, 6);
+      $('mvT').textContent = 'Biggest movers'; $('mvS').textContent = `${S.cmp.curLabel || 'now'} vs ${S.cmp.label}`;
+      const tb = $('mvTable'); tb.innerHTML = `<thead><tr><th>Item</th><th>${escH(S.cmp.label)}</th><th>Now</th><th>Change</th></tr></thead>`;
+      const body = el('tbody'); for (const x of [...up, ...dn]) { const tr = el('tr'); tr.style.cursor = 'pointer'; tr.onclick = () => openItem(x.k);
+        [x.k, money0(x.before), money0(x.now)].forEach((v) => tr.append(el('td', '', v))); tr.append(el('td', x.d >= 0 ? 'cmp-up' : 'cmp-down', (x.d >= 0 ? '+' : '−') + money0(Math.abs(x.d)).replace('−', ''))); body.append(tr); }
+      if (!up.length && !dn.length) { const tr = el('tr'); const td = el('td', '', 'No differences.'); td.colSpan = 4; tr.append(td); body.append(tr); }
+      tb.append(body);
+    }
+    const box = bR ? $('wlBox') : $('wlBox2'); box.replaceChildren();
+    if (!hasW) { box.append(el('p', 'hint', 'Star an item in its detail panel (or “Watch these items” on a search) to keep an eye on it here.')); return; }
+    const gs = groups(rows, 'item').filter((g) => w.has(g.key)); const bm = bR ? new Map(groups(bR, 'item').map((g) => [g.key, g])) : null;
+    const t = el('table', 'mini'); t.innerHTML = `<thead><tr><th>Item</th><th>Units</th><th>Sales</th>${bm ? '<th>Change</th>' : ''}<th></th></tr></thead>`;
+    const body = el('tbody');
+    for (const name of [...w]) { const g = gs.find((x) => x.key === name); const tr = el('tr');
+      const td0 = el('td', '', name); td0.style.cursor = 'pointer'; td0.onclick = () => openItem(name); tr.append(td0);
+      tr.append(el('td', '', g ? num(g.units) : '–'), el('td', '', g ? money0(g.sales) : 'not sold'));
+      if (bm) { const o = bm.get(name)?.sales || 0, n = g?.sales || 0; tr.append(el('td', n >= o ? 'cmp-up' : 'cmp-down', o ? ((n / o - 1) * 100).toFixed(0) + '%' : (n ? 'new' : '–'))); }
+      const td = el('td'); const st = el('button', 'star on', '★'); st.type = 'button'; st.title = 'Stop watching'; st.onclick = () => { const s2 = Watch.get(); s2.delete(name); Watch.set(s2); renderView(); }; td.append(st); tr.append(td); body.append(tr); }
+    t.append(body); box.append(t);
+  }
+  $('srClear').onclick = clearSearch;
+  $('srWatch').onclick = () => { const s2 = Watch.get(); const names = [...new Set(rowsInView().map((r) => r[5]))].slice(0, 40); names.forEach((n) => s2.add(n)); Watch.set(s2); toast(`Watching ${plural(names.length, 'item')}.`); renderView(); };
+  $('srXlsx').onclick = () => $('lvXlsx').click();
+  $('srPdf').onclick = () => $('lvPdf').click();
   function emptyChart(id, msg) { chart(id, { type: 'bar', data: { labels: [], datasets: [] }, options: { plugins: { legend: { display: false }, title: { display: true, text: msg, color: css('--muted'), font: { weight: 'normal' } } }, scales: { x: { display: false }, y: { display: false } } } }); }
   function renderCharts(rows) {
     const m = S.metric; const mlab = METRICS.find((x) => x[0] === m)[1].toLowerCase(); const fmt = fmtM(m);
@@ -1135,7 +1380,7 @@ footer.fine { color: var(--muted); font-size: .8rem }
       }
     }
   }
-  function renderTable(rows) {
+  function renderTable(rows, bR = baseRows()) {
     const hasCost = !!S.data.has_cost; const t = agg(rows);
     const gl = GROUPS.find((g) => g[0] === S.group)[1];
     if (!rows.length) { $('lvTable').replaceChildren(); $('tbT').textContent = 'No matches'; $('lvMore').hidden = true; return; }
@@ -1144,18 +1389,22 @@ footer.fine { color: var(--muted); font-size: .8rem }
     else if (sk === 'key') gs.sort((a, b) => (S.sortDir < 0 ? 1 : -1) * a.key.localeCompare(b.key));
     else gs.sort((a, b) => cmp(a, b, sk, S.sortDir) || a.key.localeCompare(b.key));
     $('tbT').textContent = `${gs.length.toLocaleString()} ${gl === 'Day & shift' ? 'day/shift' : gl.toLowerCase()}${gs.length === 1 ? '' : (gl === 'Category' ? '' : 's')}`.replace('Categorys', 'categories').replace('categorys', 'categories') + (S.q ? ` matching “${S.q.trim()}”` : '');
-    const cols = [['key', gl], ['sales', 'Sales'], ['units', 'Units'], ['avg', 'Avg price'], ['addon', 'Add-ons']].concat(hasCost ? [['cost', 'Cost'], ['profit', 'Profit'], ['margin', 'Margin']] : []).concat([['share', 'Share']]);
+    const bmap = bR ? new Map(groups(bR).map((g) => [g.key, g])) : null;
+    const cols = [['key', gl], ['sales', 'Sales']].concat(bmap ? [['before', S.cmp.label], ['chg', 'Change']] : []).concat([['units', 'Units'], ['avg', 'Avg price'], ['addon', 'Add-ons']]).concat(hasCost ? [['cost', 'Cost'], ['profit', 'Profit'], ['margin', 'Margin']] : []).concat([['share', 'Share']]);
     const thead = el('thead'); const hr = el('tr');
     for (const [c, lab] of cols) { const th = el('th', '', lab); th.tabIndex = 0; th.scope = 'col';
       if (sk === c) th.setAttribute('aria-sort', S.sortDir < 0 ? 'descending' : 'ascending');
-      const go = () => { if (c === 'share') { S.sort = 'sales'; S.sortDir = -1; } else if (sk === c) S.sortDir *= -1; else { S.sort = c; S.sortDir = c === 'key' ? 1 : -1; } renderTable(rowsInView()); };
+      const go = () => { if (c === 'before' || c === 'chg') return; if (c === 'share') { S.sort = 'sales'; S.sortDir = -1; } else if (sk === c) S.sortDir *= -1; else { S.sort = c; S.sortDir = c === 'key' ? 1 : -1; } renderTable(rowsInView()); };
       th.onclick = go; th.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; hr.append(th); }
     thead.append(hr);
     const tb = el('tbody'); const limit = S.showAll ? gs.length : 200; const maxSales = Math.max(...gs.map((g) => g.sales), 1);
     const row = (g, isTot) => { const tr = el('tr', isTot ? 'total' : (S.group === 'item' ? 'click' : ''));
       if (!isTot && S.group === 'item') { tr.tabIndex = 0; tr.onclick = () => openItem(g.key); tr.onkeydown = (e) => { if (e.key === 'Enter') openItem(g.key); }; }
       for (const [c] of cols) { const td = el('td');
-        if (c === 'key') { td.textContent = isTot ? 'Total' : g.key;
+        if (c === 'before') { const o = isTot ? agg(bR).sales : (bmap.get(g.key)?.sales || 0); td.textContent = money(o); }
+        else if (c === 'chg') { const o = isTot ? agg(bR).sales : (bmap.get(g.key)?.sales || 0); if (!o) { td.textContent = g.sales ? 'new' : '–'; td.className = 'na'; } else { const p = g.sales / o - 1; td.textContent = (p >= 0 ? '▲ ' : '▼ ') + Math.abs(p * 100).toFixed(1) + '%'; td.className = p >= 0 ? 'cmp-up' : 'cmp-down'; } }
+        else if (c === 'key') { td.textContent = isTot ? 'Total' : '';
+          if (!isTot) { if (S.group === 'item' && S.pq.length) td.append(highlight(g.key, S.pq)); else td.textContent = g.key; }
           if (!isTot && S.group === 'item') td.append(el('span', 'subt', [...g.locs].join(', ') + (g.nos.size ? ' · #' + [...g.nos].join(', #') : ''))); }
         else if (c === 'share') { const p = t.sales ? g.sales / t.sales : 0; if (!isTot) { const b = el('span', 'bar'); b.style.width = Math.max(2, 46 * g.sales / maxSales) + 'px'; td.append(b); } td.append(document.createTextNode(pct(p))); }
         else if (c === 'margin') { if (g.margin === null) { td.textContent = '–'; td.className = 'na'; } else { td.textContent = pct(g.margin); if (g.margin < 0) td.className = 'neg'; } }
@@ -1228,7 +1477,11 @@ footer.fine { color: var(--muted); font-size: .8rem }
     const t = agg(rows); const body = $('dwBody'); body.replaceChildren();
     const locs = groups(rows, 'location').sort((a, b) => b.sales - a.sales);
     const nos = [...new Set(rows.map((r) => r[4]).filter(Boolean))];
-    $('dwTitle').textContent = name;
+    $('dwTitle').textContent = name + ' ';
+    const ws = Watch.get(); const star = el('button', 'star' + (ws.has(name) ? ' on' : ''), ws.has(name) ? '★' : '☆'); star.type = 'button';
+    star.title = ws.has(name) ? 'Stop watching' : 'Watch this item'; star.style.color = ws.has(name) ? css('--gold') : '#fff';
+    star.onclick = () => { const w2 = Watch.get(); w2.has(name) ? w2.delete(name) : w2.add(name); Watch.set(w2); star.textContent = w2.has(name) ? '★' : '☆'; star.style.color = w2.has(name) ? css('--gold') : '#fff'; renderView(); };
+    $('dwTitle').append(star);
     $('dwSub').textContent = `${nos.length ? '#' + nos.join(', #') + ' · ' : ''}${locs.length} location${locs.length > 1 ? 's' : ''} · ${[...new Set(rows.map((r) => r[2]))].slice(0, 2).join(', ')}`;
     const k = (lab, val, cls) => { const d = el('div', 'kpi' + (cls ? ' ' + cls : '')); d.append(el('span', '', lab), el('b', '', val)); return d; };
     const kp = el('div', 'kpis'); kp.append(k('Units', num(t.units)), k('Sales', money(t.sales)), k('Avg price', money(t.avg), 'alt'), k('Add-on sales', money(t.addon), 'alt'));
@@ -1274,17 +1527,20 @@ footer.fine { color: var(--muted); font-size: .8rem }
   // ---------- exports
   $('lvXlsx').onclick = async () => {
     if (!S.data || !rowsInView().length) { toast('Nothing to export with the current filters.'); return; }
-    const allL = S.locs.size === S.data.locations.length;
-    const allR = S.rcs.size === new Set(S.data.files.map((f) => f.rc)).size;
-    const sel = { fids: [...S.fids], locs: allL ? [] : [...S.locs], rcs: allR ? [] : [...S.rcs], search: S.q.trim(), groupby: S.group, metric: S.metric };
+    const sel = currentSel();
     try { const r = await busy('Building the Excel file…', async () => JSON.parse(py('explore.export(_x)', { _x: JSON.stringify(sel) })));
       await saveFile(r.name, E.py.FS.readFile(r.file)); } catch (e) { console.error(e); toast('This view could not be exported.'); }
+  };
+  $('lvPeriod').onclick = async () => {
+    if (!S.data) return;
+    try { const r = await busy('Merging the exports into one report…', async () => JSON.parse(py('explore.period_report(_x)', { _x: JSON.stringify(currentSel({ fids: [...S.fids] })) })));
+      await saveFile(r.name, E.py.FS.readFile(r.file)); } catch (e) { console.error(e); toast('The period report could not be built.'); }
   };
   $('lvPdf').onclick = async () => { if (!S.data || !rowsInView().length) { toast('Nothing to export with the current filters.'); return; }
     try { const { name, bytes } = await busy('Building the PDF…', async () => pdfLive()); await saveFile(name, bytes); } catch (e) { console.error(e); toast('The PDF could not be built.'); } };
 
   // ================================================================ PDF (vector, built from what's on screen)
-  const asc = (s) => String(s ?? '').replace(/[–—]/g, '-').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/…/g, '...').replace(/−/g, '-').replace(/▲/g, '+').replace(/▼/g, '-').replace(/[^\x00-\xFF]/g, '');
+  const asc = (s) => String(s ?? '').replace(/[–—]/g, '-').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/…/g, '...').replace(/−/g, '-').replace(/▲/g, '+').replace(/▼/g, '-').replace(/\s*→\s*/g, ' to ').replace(/[^\x00-\xFF]/g, '');
   function pdfDoc(title, sub) {
     const { jsPDF } = window.jspdf; const doc = new jsPDF({ unit: 'pt', format: 'letter' });
     const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 40;
@@ -1293,7 +1549,7 @@ footer.fine { color: var(--muted); font-size: .8rem }
       doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text(asc(title), M, 38);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(201, 210, 223); doc.text(asc(sub), M, 57, { maxWidth: W - 2 * M }); P.y = 100; };
     P.need = (h) => { if (P.y + h > H - 46) { doc.addPage(); P.y = 46; } };
-    P.h2 = (t) => { P.need(75); doc.setFont('helvetica', 'bold'); doc.setFontSize(12.5); doc.setTextColor(31, 42, 68); doc.text(asc(t), M, P.y); doc.setDrawColor(42, 157, 143); doc.setLineWidth(1.2); doc.line(M, P.y + 5, W - M, P.y + 5); P.y += 20; };
+    P.h2 = (t, keep = 75) => { P.need(keep); doc.setFont('helvetica', 'bold'); doc.setFontSize(12.5); doc.setTextColor(31, 42, 68); doc.text(asc(t), M, P.y); doc.setDrawColor(42, 157, 143); doc.setLineWidth(1.2); doc.line(M, P.y + 5, W - M, P.y + 5); P.y += 20; };
     P.kpis = (items) => { const per = 4, gap = 10, w = (W - 2 * M - gap * (per - 1)) / per, h = 52;
       items.forEach((it, i) => { if (i % per === 0) { P.need(h + 10); if (i) P.y += h + gap; } const x = M + (i % per) * (w + gap);
         doc.setFillColor(244, 246, 249); doc.roundedRect(x, P.y, w, h, 5, 5, 'F'); doc.setFillColor(...(it.c || [42, 157, 143])); doc.rect(x, P.y + 6, 3, h - 12, 'F');
@@ -1324,43 +1580,134 @@ footer.fine { color: var(--muted); font-size: .8rem }
       return { name, bytes: new Uint8Array(doc.output('arraybuffer')) }; };
     return P;
   }
+  // ---------- charts drawn off-screen for the PDF (fixed light palette so they print the same in any theme)
+  const PDFC = { teal: '#2a9d8f', navy: '#1f2a44', gold: '#e9c46a', coral: '#e76f51', slate: '#5b6b82', ink: '#1a2436', muted: '#6b7689', grid: '#e8ecf2' };
+  function chartImg(cfg, w, h) {
+    const cv = document.createElement('canvas'); cv.width = w * 2; cv.height = h * 2; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    cfg.options = Object.assign({ responsive: false, animation: false, devicePixelRatio: 2 }, cfg.options || {});
+    cfg.plugins = (cfg.plugins || []).concat([{ id: 'whiteBg', beforeDraw(ch) { const x = ch.ctx; x.save(); x.fillStyle = '#ffffff'; x.fillRect(0, 0, ch.width, ch.height); x.restore(); } }]);
+    const c = new Chart(cv.getContext('2d'), cfg); const url = cv.toDataURL('image/jpeg', 0.9); c.destroy(); return url;
+  }
+  function pdfBars(labels, vals, fmt, color, w, h, horiz = true) {
+    const short = (v) => (Math.abs(v) >= 1000 ? '$' + (v / 1000).toFixed(v >= 10000 ? 0 : 1) + 'k' : '$' + Math.round(v));
+    return chartImg({ type: 'bar', data: { labels: labels.map((l) => l.length > 26 ? l.slice(0, 25) + '…' : l), datasets: [{ data: vals, backgroundColor: Array.isArray(color) ? color : vals.map((v) => v < 0 ? PDFC.coral : color), borderRadius: 4, maxBarThickness: horiz ? 18 : 42 }] },
+      options: { indexAxis: horiz ? 'y' : 'x', layout: { padding: { right: horiz ? 64 : 6, top: horiz ? 0 : 18 } },
+        plugins: { legend: { display: false }, valueLabels: { fmt, color: PDFC.muted } },
+        scales: { x: { grid: { color: horiz ? PDFC.grid : 'transparent' }, ticks: Object.assign({ color: PDFC.muted, font: { size: 10 }, maxRotation: 0 }, horiz ? { callback: (v) => short(v) } : {}), border: { display: false } },
+                  y: { grid: { color: horiz ? 'transparent' : PDFC.grid }, ticks: Object.assign({ color: horiz ? PDFC.ink : PDFC.muted, font: { size: 10.5 }, autoSkip: false }, horiz ? {} : { callback: (v) => short(v) }), border: { display: false } } } } }, w, h);
+  }
+  function pdfDonut(labels, vals, w, h) {
+    const pal = [PDFC.teal, PDFC.navy, PDFC.gold, PDFC.coral, PDFC.slate, '#21867a', '#8e7cc3', '#b8c2cf'];
+    const tot = vals.reduce((a, b) => a + b, 0) || 1;
+    return chartImg({ type: 'doughnut', data: { labels, datasets: [{ data: vals, backgroundColor: pal, borderColor: '#fff', borderWidth: 2 }] },
+      options: { cutout: '58%', plugins: { legend: { position: 'right', labels: { color: PDFC.ink, boxWidth: 11, font: { size: 10.5 }, generateLabels: (c) => c.data.labels.map((l, i) => ({ text: `${l.length > 24 ? l.slice(0, 23) + '…' : l}  ${(vals[i] / tot * 100).toFixed(1)}%`, fillStyle: pal[i], strokeStyle: pal[i], index: i, fontColor: PDFC.ink })) } } } } }, w, h);
+  }
+  function pdfLine(labels, vals, w, h) {
+    return chartImg({ type: 'bar', data: { labels, datasets: [{ data: vals, backgroundColor: PDFC.teal, borderRadius: 4, maxBarThickness: 46 }] },
+      options: { layout: { padding: { top: 18 } }, plugins: { legend: { display: false }, valueLabels: { fmt: money0, color: PDFC.muted } },
+        scales: { x: { grid: { color: 'transparent' }, ticks: { color: PDFC.muted, font: { size: 10 }, maxRotation: 0, autoSkip: true }, border: { display: false } },
+                  y: { grid: { color: PDFC.grid }, ticks: { color: PDFC.muted, font: { size: 10 }, callback: (v) => '$' + (v >= 1000 ? Math.round(v / 1000) + 'k' : v) }, border: { display: false } } } } }, w, h);
+  }
+  function addPdfHelpers(P) {
+    const { doc, W, M } = P;
+    P.story = (text) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(10.2); const lines = doc.splitTextToSize(asc(text), W - 2 * M - 34);
+      const h = lines.length * 14 + 30; P.need(h + 10); doc.setFillColor(238, 247, 245); doc.roundedRect(M, P.y, W - 2 * M, h, 6, 6, 'F'); doc.setFillColor(42, 157, 143); doc.rect(M, P.y, 4, h, 'F');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(42, 157, 143); doc.text('IN SHORT', M + 17, P.y + 16);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10.2); doc.setTextColor(26, 36, 54); doc.text(lines, M + 17, P.y + 31); P.y += h + 16; };
+    P.headline = (text) => { if (!text) return; doc.setFont('helvetica', 'bold'); doc.setFontSize(9.3); doc.setTextColor(42, 111, 102);
+      const lines = doc.splitTextToSize(asc(text), W - 2 * M); P.need(lines.length * 12 + 6); doc.text(lines, M, P.y); P.y += lines.length * 12 + 6; };
+    P.image = (url, w, h, x = M) => { P.need(h + 8); doc.addImage(url, 'JPEG', x, P.y, w, h); P.y += h + 12; };
+    P.bullets = (items) => { for (const it of items) { doc.setFont('helvetica', 'normal'); doc.setFontSize(9); const lines = doc.splitTextToSize(asc(it.text), W - 2 * M - 70); P.need(lines.length * 12 + 4);
+      const col = it.level === 'up' ? [31, 138, 91] : it.level === 'down' ? [196, 69, 47] : [138, 90, 11];
+      doc.setTextColor(...col); doc.setFont('helvetica', 'bold'); doc.text(asc(it.level === 'up' ? '+' : it.level === 'down' ? '-' : '!'), M + 2, P.y);
+      doc.setFontSize(7.5); doc.text(asc((it.area || '').toUpperCase()), M + 14, P.y); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(26, 36, 54); doc.text(lines, M + 66, P.y); P.y += lines.length * 12 + 4; } P.y += 6; };
+    return P;
+  }
+  // ctx: { title, sub, rows, files, base, baseLabel, story, flags, mods, fileName, cmpHist }
+  function pdfReport(ctx) {
+    const fById = new Map(ctx.files.map((f) => [f.id, f]));
+    const key = (r, g) => { const f = fById.get(r[0]); return { location: r[1], item: r[5], category: r[2], rc: f.rc, month: f.month_label, week: f.week_label, day: f.label }[g]; };
+    const gby = (rows, g) => { const m = new Map(); for (const r of rows) { const k = key(r, g); if (!m.has(k)) m.set(k, []); m.get(k).push(r); } return [...m.entries()].map(([k, rs]) => Object.assign({ key: k, locs: new Set(rs.map((r) => r[1])) }, agg(rs))); };
+    const rows = ctx.rows, t = agg(rows), st = ctx.story || { summary: '', headlines: {}, alerts: [] }, H = st.headlines || {};
+    const P = addPdfHelpers(pdfDoc(ctx.title, ctx.sub)); P.header(); const CW = P.W - 2 * P.M;
+    P.story(st.summary);
+    const bT = ctx.base ? agg(ctx.base) : null;
+    const dl = (cur, old, lab) => old ? `${cur >= old ? '+' : '-'}${Math.abs((cur / old - 1) * 100).toFixed(1)}% vs ${lab}` : '';
+    const items = [{ l: 'Sales', v: money(t.sales), s: bT ? dl(t.sales, bT.sales, ctx.baseLabel) : (ctx.cmpHist ? dl(t.sales, ctx.cmpHist.sales, ctx.cmpHist.label) : `${new Set(rows.map((r) => r[1])).size} locations`) },
+      { l: 'Units sold', v: num(t.units), s: bT ? dl(t.units, bT.units, ctx.baseLabel) : '' }, { l: 'Avg price', v: money(t.avg), c: [91, 107, 130], s: 'sales / units' },
+      { l: 'Add-on sales', v: money(t.addon), c: [91, 107, 130], s: t.sales ? pct(t.addon / t.sales) + ' of sales' : '' }];
+    if (t.costed) items.push({ l: 'Cost', v: money(t.cost), c: [233, 196, 106] }, { l: 'Gross profit', v: money(t.profit), c: [233, 196, 106] }, { l: 'Margin', v: t.margin === null ? '-' : pct(t.margin), c: [233, 196, 106] }, { l: 'Sales with a cost', v: pct(t.coverage), c: [233, 196, 106] });
+    if (st.totals && st.totals.target) items.push({ l: 'vs target', v: pct(t.sales / st.totals.target), c: [233, 196, 106], s: `of ${money0(st.totals.target)}` });
+    P.kpis(items);
+    // where the sales came from
+    const lg = gby(rows, 'location').sort((a, b) => b.sales - a.sales); const rg = gby(rows, 'rc').sort((a, b) => b.sales - a.sales);
+    const multiRc = rg.length > 1 && ctx.files.every((f) => f.rc_single);
+    const dim = lg.length <= 1 && multiRc ? rg : lg;
+    P.h2(dim === rg ? 'Where the sales came from: revenue centers' : 'Where the sales came from'); P.headline(dim === rg ? (H.rc || H.locations) : H.locations);
+    const nL = Math.min(14, dim.length); P.image(pdfBars(dim.slice(0, nL).map((g) => g.key), dim.slice(0, nL).map((g) => g.sales), money0, PDFC.teal, CW, Math.max(110, nL * 20 + 24)), CW, Math.max(110, nL * 20 + 24));
+    // over time
+    const per = ['month', 'week', 'day'].map((g) => [g, gby(rows, g)]).find(([, gs]) => gs.length >= 2);
+    if (per) { const [g, gs] = per; const order = gs.sort((a, b) => { const fa = ctx.files.find((f) => key([f.id, ...Array(11)], g) === a.key), fb = ctx.files.find((f) => key([f.id, ...Array(11)], g) === b.key); return (fa?.sort || '').localeCompare(fb?.sort || ''); });
+      P.h2({ month: 'Month by month', week: 'Week by week', day: 'Sales by export' }[g], 230); P.headline(H.time); P.image(pdfLine(order.map((x) => x.key), order.map((x) => x.sales), CW, 170), CW, 170); }
+    // locations table
+    P.h2('Sales by location');
+    const cost = !!t.costed; const mx = Math.max(...lg.map((g) => g.sales), 1);
+    P.table([{ t: 'Location', w: .26 }, { t: 'Sales', w: .15, a: 'r' }, { t: 'Units', w: .1, a: 'r' }, { t: 'Avg price', w: .12, a: 'r' }].concat(cost ? [{ t: 'Margin', w: .1, a: 'r' }] : []).concat([{ t: 'Share', w: cost ? .27 : .37, a: 'r', bar: cost ? 6 : 5 }]),
+      lg.map((g) => [g.key, money(g.sales), num(g.units), money(g.avg)].concat(cost ? [g.margin === null ? '-' : pct(g.margin)] : []).concat([pct(t.sales ? g.sales / t.sales : 0), g.sales / mx]))
+        .concat([['Total', money(t.sales), num(t.units), money(t.avg)].concat(cost ? [t.margin === null ? '-' : pct(t.margin)] : []).concat(['100.0%', 0])]), { totalRow: true });
+    if (multiRc && dim !== rg) { const mr = Math.max(...rg.map((g) => g.sales), 1); P.h2('Revenue centers'); P.headline(H.rc);
+      P.table([{ t: 'Revenue center', w: .3 }, { t: 'Sales', w: .16, a: 'r' }, { t: 'Units', w: .12, a: 'r' }, { t: 'Avg price', w: .14, a: 'r' }, { t: 'Share', w: .28, a: 'r', bar: 5 }],
+        rg.map((g) => [g.key, money(g.sales), num(g.units), money(g.avg), pct(t.sales ? g.sales / t.sales : 0), g.sales / mr])); }
+    // what sold
+    const ig = gby(rows, 'item').sort((a, b) => b.sales - a.sales);
+    P.doc.addPage(); P.y = 46;
+    P.h2('What sold'); P.headline(H.items);
+    const nI = Math.min(10, ig.length); P.image(pdfBars(ig.slice(0, nI).map((g) => g.key), ig.slice(0, nI).map((g) => g.sales), money0, PDFC.gold, CW, nI * 20 + 24), CW, nI * 20 + 24);
+    P.table([{ t: 'Item', w: .34 }, { t: 'Location', w: .3 }, { t: 'Units', w: .1, a: 'r' }, { t: 'Sales', w: .13, a: 'r' }, { t: 'Avg price', w: .13, a: 'r' }],
+      ig.slice(0, 15).map((g) => [g.key, [...g.locs].join(', '), num(g.units), money(g.sales), money(g.avg)]));
+    // categories
+    const cg = gby(rows, 'category').sort((a, b) => b.sales - a.sales); const head = cg.slice(0, 7); const rest = cg.slice(7).reduce((a, g) => a + g.sales, 0);
+    P.h2('Category mix', 230); P.headline(H.categories);
+    const dh = 165; P.need(dh + 10); const y0 = P.y;
+    P.doc.addImage(pdfDonut(head.map((g) => g.key).concat(rest > 0 ? ['All other'] : []), head.map((g) => g.sales).concat(rest > 0 ? [rest] : []), CW * 0.62, dh), 'JPEG', P.M, y0, CW * 0.62, dh); P.y = y0 + dh + 12;
+    if (H.addons) P.headline(H.addons);
+    if (t.costed) { const ml = lg.filter((g) => g.margin !== null).sort((a, b) => b.margin - a.margin);
+      if (ml.length) { P.h2('Margin', 160); P.headline(H.margin); const n = Math.min(12, ml.length);
+        P.image(pdfBars(ml.slice(0, n).map((g) => g.key), ml.slice(0, n).map((g) => g.margin), (v) => pct(v), PDFC.gold, CW, n * 20 + 24), CW, n * 20 + 24); } }
+    // what changed
+    if (ctx.base) {
+      P.doc.addPage(); P.y = 46; P.h2(`What changed vs ${ctx.baseLabel}`);
+      const bl = new Map(gby(ctx.base, 'location').map((g) => [g.key, g])); const keys = [...new Set([...lg.map((g) => g.key), ...bl.keys()])];
+      P.table([{ t: 'Location', w: .34 }, { t: ctx.baseLabel, w: .2, a: 'r' }, { t: 'Now', w: .2, a: 'r' }, { t: 'Change', w: .26, a: 'r' }],
+        keys.map((k) => { const n = lg.find((g) => g.key === k)?.sales || 0, o = bl.get(k)?.sales || 0; return [k, money0(o), money0(n), o ? `${n >= o ? '+' : '-'}${Math.abs((n / o - 1) * 100).toFixed(1)}%  (${n >= o ? '+' : '-'}${money0(Math.abs(n - o))})` : 'new']; }));
+      const bi = new Map(gby(ctx.base, 'item').map((g) => [g.key, g])); const all = new Set([...ig.map((g) => g.key), ...bi.keys()]);
+      const d = [...all].map((k) => { const n = ig.find((g) => g.key === k)?.sales || 0, o = bi.get(k)?.sales || 0; return { k, n, o, d: n - o }; });
+      const mv = d.filter((x) => x.d > 0).sort((a, b) => b.d - a.d).slice(0, 8).concat(d.filter((x) => x.d < 0).sort((a, b) => a.d - b.d).slice(0, 8));
+      P.h2('Biggest item movers');
+      P.table([{ t: 'Item', w: .4 }, { t: ctx.baseLabel, w: .18, a: 'r' }, { t: 'Now', w: .18, a: 'r' }, { t: 'Change', w: .24, a: 'r' }], mv.map((x) => [x.k, money0(x.o), money0(x.n), `${x.d >= 0 ? '+' : '-'}${money0(Math.abs(x.d))}`]));
+    }
+    if (st.alerts && st.alerts.length) { P.h2('Worth a look'); P.bullets(st.alerts); }
+    if (ctx.watch && ctx.watch.length) { const w = gby(rows, 'item').filter((g) => ctx.watch.includes(g.key)); if (w.length) { P.h2('Watchlist');
+      P.table([{ t: 'Item', w: .5 }, { t: 'Units', w: .2, a: 'r' }, { t: 'Sales', w: .3, a: 'r' }], w.map((g) => [g.key, num(g.units), money(g.sales)])); } }
+    P.h2('Data checks');
+    const fl = ctx.flags || [];
+    if (!fl.length) P.para('Every export ties to its register totals, with no duplicates, overlaps or cost problems found.', [31, 138, 91]);
+    else fl.slice(0, 8).forEach((f) => P.para(`${{ error: 'FIX FIRST', warning: 'CHECK', info: 'FYI' }[f.level]}  ${f.area}: ${f.text}`, f.level === 'error' ? [196, 69, 47] : [91, 104, 128]));
+    return P.finish(ctx.fileName);
+  }
   function pdfLive() {
-    const rows = rowsInView(); const t = agg(rows); const fs = [...S.fids].map(fileById).sort((a, b) => a.sort.localeCompare(b.sort));
+    const rows = rowsInView(); const fs = [...new Set(rows.map((r) => r[0]))].map(fileById).sort((a, b) => a.sort.localeCompare(b.sort));
     const locsOn = new Set(rows.map((r) => r[1]));
     const allRc = new Set(S.data.files.map((f) => f.rc)); const rcOn = [...new Set(rows.map((r) => fileById(r[0]).rc))];
     const locTxt = S.data.locations.length === 1 ? S.data.locations[0].name : locsOn.size === S.data.locations.length ? 'All ' + locsOn.size + ' locations' : locsOn.size + ' of ' + S.data.locations.length + ' locations';
-    const rcTxt = allRc.size > 1 ? (rcOn.length === allRc.size ? `   |   all ${allRc.size} revenue centers` : `   |   ${rcOn.length <= 3 ? rcOn.join(', ') : rcOn.length + ' of ' + allRc.size + ' revenue centers'}`) : '';
-    const sub = `${periodText(fs)}   |   ${locTxt}${rcTxt}${S.q ? '   |   items matching "' + S.q.trim() + '"' : ''}`;
-    const P = pdfDoc('Sales Summary', sub); P.header();
-    const cmpI = S.q ? null : compareInfo();
-    const items = [{ l: 'Sales', v: money(t.sales), s: cmpI ? `${t.sales >= cmpI.sales ? '+' : '-'}${Math.abs((t.sales / cmpI.sales - 1) * 100).toFixed(1)}% vs ${dLabel(cmpI.date)}` : '' },
-      { l: 'Units sold', v: num(t.units) }, { l: 'Avg price', v: money(t.avg), c: [91, 107, 130] }, { l: 'Add-on sales', v: money(t.addon), c: [91, 107, 130] }];
-    if (t.costed) items.push({ l: 'Cost', v: money(t.cost), c: [233, 196, 106] }, { l: 'Gross profit', v: money(t.profit), c: [233, 196, 106] },
-      { l: 'Margin', v: t.margin === null ? '-' : pct(t.margin), c: [233, 196, 106] }, { l: 'Sales with a cost', v: pct(t.coverage), c: [233, 196, 106] });
-    P.kpis(items);
-    const lg = groups(rows, 'location').sort((a, b) => b.sales - a.sales); const mx = Math.max(...lg.map((g) => g.sales), 1);
-    P.h2('Sales by location');
-    const cost = !!t.costed;
-    const lcols = [{ t: 'Location', w: .26 }, { t: 'Sales', w: .15, a: 'r' }, { t: 'Units', w: .1, a: 'r' }, { t: 'Avg price', w: .12, a: 'r' }].concat(cost ? [{ t: 'Margin', w: .1, a: 'r' }] : []).concat([{ t: 'Share', w: cost ? .27 : .37, a: 'r', bar: cost ? 6 : 5 }]);
-    P.table(lcols, lg.map((g) => [g.key, money(g.sales), num(g.units), money(g.avg)].concat(cost ? [g.margin === null ? '-' : pct(g.margin)] : []).concat([pct(t.sales ? g.sales / t.sales : 0), g.sales / mx]))
-      .concat([['Total', money(t.sales), num(t.units), money(t.avg)].concat(cost ? [t.margin === null ? '-' : pct(t.margin)] : []).concat(['100.0%', 0])]), { totalRow: true });
-    const rg = groups(rows, 'rc').sort((a, b) => b.sales - a.sales);
-    if (rg.length > 1) { const mr = Math.max(...rg.map((g) => g.sales), 1); P.h2('Sales by revenue center');
-      P.table([{ t: 'Revenue center', w: .3 }, { t: 'Sales', w: .16, a: 'r' }, { t: 'Units', w: .12, a: 'r' }, { t: 'Avg price', w: .14, a: 'r' }, { t: 'Share', w: .28, a: 'r', bar: 5 }],
-        rg.map((g) => [g.key, money(g.sales), num(g.units), money(g.avg), pct(t.sales ? g.sales / t.sales : 0), g.sales / mr]).concat([['Total', money(t.sales), num(t.units), money(t.avg), '100.0%', 0]]), { totalRow: true }); }
-    const ig = groups(rows, 'item').sort((a, b) => b.sales - a.sales).slice(0, 15);
-    P.h2('Top 15 items');
-    P.table([{ t: 'Item', w: .34 }, { t: 'Location', w: .3 }, { t: 'Units', w: .1, a: 'r' }, { t: 'Sales', w: .13, a: 'r' }, { t: 'Avg price', w: .13, a: 'r' }],
-      ig.map((g) => [g.key, [...g.locs].join(', '), num(g.units), money(g.sales), money(g.avg)]));
-    const cg = groups(rows, 'category').sort((a, b) => b.sales - a.sales).slice(0, 12);
-    P.h2('Top categories');
-    P.table([{ t: 'Category', w: .4 }, { t: 'Location', w: .25 }, { t: 'Sales', w: .15, a: 'r' }, { t: 'Share', w: .2, a: 'r' }], cg.map((g) => [g.key, [...g.locs].join(', '), money(g.sales), pct(t.sales ? g.sales / t.sales : 0)]));
-    const fl = S.data.flags || [];
-    P.h2('Data checks');
-    if (!fl.length) P.para('Every export ties to its register totals, with no duplicates, overlaps or cost problems found.', [31, 138, 91]);
-    else fl.slice(0, 8).forEach((f) => P.para(`${{ error: 'FIX FIRST', warning: 'CHECK', info: 'FYI' }[f.level]}  ${f.area}: ${f.text}${f.items.length ? '  (' + f.items.slice(0, 3).join('; ') + (f.items.length > 3 ? '; ...' : '') + ')' : ''}`, f.level === 'error' ? [196, 69, 47] : [91, 104, 128]));
+    const rcTxt = allRc.size > 1 && S.data.files.every((f) => f.rc_single) ? (rcOn.length === allRc.size ? `   |   all ${allRc.size} revenue centers` : `   |   ${rcOn.length <= 3 ? rcOn.join(', ') : rcOn.length + ' of ' + allRc.size + ' revenue centers'}`) : '';
+    const story = S.story || JSON.parse(py('explore.story_json(_x)', { _x: JSON.stringify(currentSel()) }));
     const d0 = fs[0].day, d1 = fs.reduce((a, f) => (f.end > a ? f.end : a), fs[0].end);
-    return P.finish(`Sales_Summary_${d0}${d1 !== d0 ? '_to_' + d1 : ''}.pdf`);
+    const ci = !S.cmp && !S.q ? compareInfo() : null;
+    return pdfReport({ title: S.q ? `Search: "${S.q.trim()}"` : (new Set(fs.map((f) => f.month)).size > 1 ? 'Sales Report' : 'Sales Summary'), sub: `${periodText(fs)}   |   ${locTxt}${rcTxt}`,
+      rows, files: S.data.files, base: baseRows(), baseLabel: S.cmp?.label, story, flags: S.data.flags, watch: [...Watch.get()],
+      cmpHist: ci ? { sales: ci.sales, label: dLabel(ci.date) } : null,
+      fileName: (S.q ? `Search_${S.q.trim().replace(/[^A-Za-z0-9]+/g, '_').slice(0, 30)}_` : 'Sales_Summary_') + d0 + (d1 !== d0 ? '_to_' + d1 : '') + '.pdf' });
   }
 
   // ================================================================ FORECAST
@@ -1411,6 +1758,13 @@ footer.fine { color: var(--muted); font-size: .8rem }
       k(`Next ${R.forecast.length} trading days`, money0(R.forecast.reduce((a, f) => a + f.total, 0)), `${dLabel(R.forecast[0].date)} – ${dLabel(R.forecast.at(-1).date)}`),
       k('Typical error', '±' + pct(R.accuracy.mape), `tested on ${R.accuracy.tested_days} past days`, 'cost'),
       k('Method', R.method_name, 'chosen by the lowest past error', 'alt txt'));
+    { const ym = f0.date.slice(0, 7); const tm = Targets.get()[ym];
+      if (tm) { const scope = $('fcScope').value; const recs = scopeRecords(scope).filter((r) => r.date.startsWith(ym)); const locsIn = new Set(recs.map((r) => r.loc));
+        const tgt = Object.entries(tm).filter(([l]) => locsIn.has(l)).reduce((a, [, v]) => a + v, 0) || tm.__total__ || 0;
+        if (tgt) { const hasShift = new Set(recs.filter((r) => r.shift !== 'Full Day').map((r) => r.date + r.loc));
+          const mtd = recs.filter((r) => r.shift !== 'Full Day' || !hasShift.has(r.date + r.loc)).reduce((a, r) => a + r.sales, 0);
+          const rest = R.forecast.filter((f) => f.date.startsWith(ym)).reduce((a, f) => a + f.total, 0);
+          $('fcKpis').append(k('Month vs target', pct((mtd + rest) / tgt), `${money0(mtd)} so far + ${money0(rest)} forecast, of ${money0(tgt)}`, 'cost')); } } }
     const hist = R.history.slice(-25); const labels = hist.map((h) => dLabel(h.date)).concat(R.forecast.map((f) => dLabel(f.date)));
     const n = hist.length; const pad = (arr, before) => Array(before).fill(null).concat(arr);
     const teal = css('--teal'), gold = css('--gold');
@@ -1472,6 +1826,45 @@ footer.fine { color: var(--muted); font-size: .8rem }
     return P.finish(`Sales_Forecast_${f0.date}_to_${fl.date}.pdf`);
   }
 
+  // ================================================================ TARGETS
+  let tgMonth = null, tgDirty = false;
+  function renderTargets() {
+    const T = Targets.get(); const now = new Date(); const ym = (d) => d.toISOString().slice(0, 7);
+    const months = new Set([ym(now), ym(new Date(now.getFullYear(), now.getMonth() + 1, 15)), ym(new Date(now.getFullYear(), now.getMonth() + 2, 15)), ...Object.keys(T), ...HIST.map((r) => r.date.slice(0, 7)), ...((S.data?.files || []).map((f) => f.month))]);
+    const list = [...months].filter(Boolean).sort().reverse(); if (!tgMonth || !list.includes(tgMonth)) tgMonth = list.includes(ym(now)) ? ym(now) : list[0];
+    const locs = [...new Set([...HIST.map((r) => r.loc), ...((S.data?.locations || []).map((l) => l.name))])].sort((a, b) => VENUES.indexOf(venueOf(a)) - VENUES.indexOf(venueOf(b)) || a.localeCompare(b));
+    const mLabel = (m) => new Date(m + '-15T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    const tm = T[tgMonth] || {};
+    const actual = (loc) => { const rs = HIST.filter((r) => r.date.startsWith(tgMonth) && (!loc || r.loc === loc)); const hasShift = new Set(rs.filter((r) => r.shift !== 'Full Day').map((r) => r.date + r.loc));
+      return rs.filter((r) => r.shift !== 'Full Day' || !hasShift.has(r.date + r.loc)).reduce((a, r) => a + r.sales, 0); };
+    const days = new Set(HIST.filter((r) => r.date.startsWith(tgMonth)).map((r) => r.date)).size; const wd = weekdaysIn(tgMonth);
+    const totT = Object.entries(tm).filter(([k]) => k !== '__total__').reduce((a, [, v]) => a + (v || 0), 0) || tm.__total__ || 0;
+    const act = actual(null);
+    const k = (lab, val, sub, cls) => { const d = el('div', 'kpi' + (cls ? ' ' + cls : '')); d.append(el('span', '', lab), el('b', '', val), el('em', '', sub || '')); return d; };
+    $('tgKpis').replaceChildren(k('Month', mLabel(tgMonth), `${wd} trading days`, 'txt'), k('Target', totT ? money0(totT) : '–', totT ? `${money0(totT / wd)} per trading day` : 'not set'),
+      k('Actual so far', money0(act), `${days} trading day${days === 1 ? '' : 's'} in History`, 'alt'),
+      k('Pace', totT && days ? pct(act / (totT * days / wd)) : '–', totT && days ? `of target for the days stored` : 'needs a target and History', 'cost'));
+    const th = el('thead'); const hr = el('tr');
+    const sel = el('select', 'text'); sel.style.width = 'auto'; list.forEach((m) => { const o = el('option', '', mLabel(m)); o.value = m; sel.append(o); }); sel.value = tgMonth;
+    sel.onchange = () => { if (tgDirty && !confirmLeave()) { sel.value = tgMonth; return; } tgMonth = sel.value; tgDirty = false; renderTargets(); };
+    const h0 = el('th'); h0.append(sel); hr.append(h0, el('th', '', 'Target'), el('th', '', 'Per trading day'), el('th', '', 'Actual so far'), el('th', '', 'Pace')); th.append(hr);
+    const tb = el('tbody');
+    const row = (label, key) => { const tr = el('tr'); tr.append(el('td', '', label));
+      const td = el('td'); const i = el('input', 'text'); i.type = 'number'; i.min = '0'; i.step = '100'; i.value = tm[key] || ''; i.dataset.key = key; i.setAttribute('aria-label', 'Target for ' + label);
+      i.oninput = () => { tgDirty = true; $('tgSave').disabled = false; }; td.append(i); tr.append(td);
+      const a = key === '__total__' ? act : actual(key); tr.append(el('td', '', tm[key] ? money0(tm[key] / wd) : '–'), el('td', '', money0(a)));
+      tr.append(el('td', '', tm[key] && days ? pct(a / (tm[key] * days / wd)) : '–')); return tr; };
+    tb.append(row('Total (used when no location targets are set)', '__total__'));
+    locs.forEach((l) => tb.append(row(l, l)));
+    if (!locs.length) { const tr = el('tr'); const td = el('td', '', 'Load exports or import History to list your locations here.'); td.colSpan = 5; tr.append(td); tb.append(tr); }
+    $('tgTable').replaceChildren(th, tb); $('tgSave').disabled = !tgDirty;
+  }
+  const confirmLeave = () => true;
+  $('tgSave').onclick = () => { const T = Targets.get(); const m = {}; for (const i of $('tgTable').querySelectorAll('input[data-key]')) { const v = parseFloat(i.value); if (v > 0) m[i.dataset.key] = v; }
+    if (Object.keys(m).length) T[tgMonth] = m; else delete T[tgMonth]; Targets.set(T); tgDirty = false; toast('Targets saved.'); renderTargets(); if (S.data) renderView(); };
+  $('tgAddMonth').onclick = () => { const T = Targets.get(); const ms = [...Object.keys(T), new Date().toISOString().slice(0, 7)].sort(); const last = ms.at(-1); const d = new Date(last + '-15T12:00:00'); d.setMonth(d.getMonth() + 1);
+    tgMonth = d.toISOString().slice(0, 7); T[tgMonth] = T[tgMonth] || {}; Targets.set(T); renderTargets(); };
+
   // ================================================================ HISTORY
   async function renderHistory() {
     await refreshHistory();
@@ -1501,24 +1894,173 @@ footer.fine { color: var(--muted); font-size: .8rem }
     try { const j = JSON.parse(await f.text()); const recs = (j.records || []).filter((r) => r && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && ['Morning', 'Evening', 'Full Day'].includes(r.shift) && r.loc && typeof r.sales === 'number');
       if (j.kind !== 'history' || !recs.length) throw new Error('not a backup');
       recs.forEach((r) => { r.id = recId(r); });
+      if (j.targets && typeof j.targets === 'object') { const t = Targets.get(); for (const [m, v] of Object.entries(j.targets)) t[m] = Object.assign({}, t[m] || {}, v); Targets.set(t); }
+      if (Array.isArray(j.watch)) { const w = Watch.get(); j.watch.forEach((n) => w.add(n)); Watch.set(w); }
       const { added, updated } = await Store.upsert(recs); toast(`Imported ${new Set(recs.map((r) => r.date)).size} days (${added} new, ${updated} updated records).`, 4500); renderHistory();
     } catch (err) { toast('That file isn’t a Sales Report Studio history backup.'); }
   };
   $('hsOut').onclick = async () => { const recs = (await Store.all()).map((r) => { const o = Object.assign({}, r); delete o.id; return o; });
     const dates = recs.map((r) => r.date).sort();
-    const blob = JSON.stringify({ app: 'sales-report-studio', version: 1, kind: 'history', records: recs });
+    const blob = JSON.stringify({ app: 'sales-report-studio', version: 2, kind: 'history', records: recs, targets: Targets.get(), watch: [...Watch.get()] });
     await saveFile(`Sales_History_${dates[0]}_to_${dates.at(-1)}.json`, new TextEncoder().encode(blob)); };
   $('hsClear').onclick = async () => { const b = $('hsClear');
     if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'Click again to delete everything'; $('hsClearNote').textContent = 'This can’t be undone. Save a backup first if you may need it.';
       setTimeout(() => { b.classList.remove('armed'); b.textContent = 'Clear all history'; $('hsClearNote').textContent = ''; }, 4000); return; }
     await Store.delWhere(() => true); b.classList.remove('armed'); b.textContent = 'Clear all history'; $('hsClearNote').textContent = ''; toast('History cleared.'); renderHistory(); };
 
+  // ================================================================ AUTOMATION (watch a folder)
+  const Auto = {
+    dir: null, timer: null, running: false, granted: false, seen: {}, built: {}, log: [], lastCheck: null,
+    opts: Object.assign({ daily: true, pdf: true, weekly: true, monthly: true, history: true, forecast: false, every: 5 }, LS.get('srs_auto_opts', {})),
+    supported: (() => { try { return 'showDirectoryPicker' in window && window.self === window.top; } catch (e) { return false; } })(),
+    async init() {
+      this.seen = (await Store.kvGet('auto_seen')) || {}; this.built = (await Store.kvGet('auto_built')) || {}; this.log = (await Store.kvGet('auto_log')) || [];
+      if (!this.supported) return;
+      this.dir = (await Store.kvGet('auto_dir')) || null;
+      if (this.dir) { try { this.granted = (await this.dir.queryPermission({ mode: 'readwrite' })) === 'granted'; } catch (e) { this.granted = false; } }
+      this.schedule(); $('navAuto').hidden = !(this.dir && this.granted);
+    },
+    schedule() { clearInterval(this.timer); if (this.dir && this.granted && this.opts.every > 0) this.timer = setInterval(() => { if (!document.hidden) this.run(); }, this.opts.every * 60000); },
+    async connect() {
+      try { const d = await window.showDirectoryPicker({ id: 'sales-exports', mode: 'readwrite' }); this.dir = d; this.granted = true; await Store.kvSet('auto_dir', d);
+        this.addLog('Connected', d.name, 'ok'); this.schedule(); this.render(); this.run(); }
+      catch (e) { if (e && e.name !== 'AbortError') { toast('This browser didn’t allow folder access. Use Chrome or Edge.'); console.error(e); } }
+    },
+    async reconnect() { try { this.granted = (await this.dir.requestPermission({ mode: 'readwrite' })) === 'granted'; } catch (e) { this.granted = false; } this.schedule(); this.render(); if (this.granted) this.run(); },
+    addLog(what, file, status, note = '') { this.log.unshift({ at: new Date().toISOString(), what, file, status, note }); this.log = this.log.slice(0, 250); Store.kvSet('auto_log', this.log); },
+    async saveOut(sub, name, bytes) {
+      const rep = await this.dir.getDirectoryHandle('Reports', { create: true }); const m = await rep.getDirectoryHandle(sub, { create: true });
+      const fh = await m.getFileHandle(name, { create: true }); const w = await fh.createWritable(); await w.write(bytes); await w.close();
+    },
+    async fileBytes(name) { const fh = await this.dir.getFileHandle(name); const f = await fh.getFile(); return new Uint8Array(await f.arrayBuffer()); },
+    async stage(names) {  // copy folder files into the engine
+      E.py.FS.mkdirTree('/tmp/au'); const out = [];
+      for (const n of names) { const ext = n.match(/\.(xlsx|xls|pdf|csv)$/i)[1].toLowerCase(); const path = '/tmp/au/' + this.seen[n].key + '.' + ext;
+        try { E.py.FS.stat(path); } catch (e) { E.py.FS.writeFile(path, await this.fileBytes(n)); } out.push({ path, name: n }); }
+      if (out.some((f) => f.path.endsWith('.pdf'))) await window.__ensurePdf();
+      return out;
+    },
+    async run() {
+      if (this.running || !E || !this.dir) return;
+      if (!this.granted) { this.render(); return; }
+      this.running = true; $('auRun').disabled = true; $('auState').textContent = 'checking…';
+      let built = 0;
+      try {
+        const files = [];
+        for await (const [name, h] of this.dir.entries()) { if (h.kind === 'file' && /\.(xlsx|xls|pdf|csv)$/i.test(name) && !name.startsWith('~$')) { const f = await h.getFile(); files.push({ name, size: f.size, lm: f.lastModified }); } }
+        const fresh = files.filter((f) => !this.seen[f.name] || this.seen[f.name].size !== f.size || this.seen[f.name].lm !== f.lastModified);
+        if (fresh.length) {
+          // describe each new file once
+          for (const f of fresh) this.seen[f.name] = { size: f.size, lm: f.lastModified, key: 'k' + Math.abs([...(f.name + f.size + f.lm)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)) };
+          const staged = await this.stage(fresh.map((f) => f.name));
+          const desc = JSON.parse(py('engine.describe(_p)', { _p: E.py.toPy(staged.map((x) => x.path)) }));
+          desc.forEach((d, i) => { const n = staged[i].name; const dm = (d.range.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/) || []);
+            Object.assign(this.seen[n], { kind: d.ok ? d.kind : 'bad', label: d.label, range: d.range, day: dm.length ? `${dm[3]}-${dm[1].padStart(2, '0')}-${dm[2].padStart(2, '0')}` : '', shift: /Morning/.test(d.label) ? 'Morning' : /Evening/.test(d.label) ? 'Evening' : 'Full Day', err: d.errors });
+            if (!d.ok) this.addLog('Skipped', n, 'error', (d.errors || []).join(' ')); });
+          await Store.kvSet('auto_seen', this.seen);
+          const freshNames = new Set(fresh.map((f) => f.name));
+          const dailyDays = [...new Set(fresh.map((f) => this.seen[f.name]).filter((x) => x.kind === 'daily').map((x) => x.day))].sort();
+          // 1) daily reports, PDF and History for every day that got new files
+          for (const day of dailyDays) {
+            const cur = Object.keys(this.seen).filter((n) => this.seen[n].kind === 'daily' && this.seen[n].day === day);
+            const prevDay = [...new Set(Object.values(this.seen).filter((x) => x.kind === 'daily' && x.day < day).map((x) => x.day))].sort().at(-1);
+            const prev = prevDay ? Object.keys(this.seen).filter((n) => this.seen[n].kind === 'daily' && this.seen[n].day === prevDay) : [];
+            const sc = await this.stage(cur), sp = await this.stage(prev);
+            if (this.opts.daily) {
+              const dc = py('engine.describe(_p)', { _p: E.py.toPy(sc.map((x) => x.path)) }), dp = py('engine.describe(_p)', { _p: E.py.toPy(sp.map((x) => x.path)) });
+              const res = JSON.parse(py('engine.run(_c, _p)', { _c: dc, _p: dp }));
+              for (const r of res) { if (r.ok) { await this.saveOut(day.slice(0, 7), r.name, E.py.FS.readFile(r.file)); built++; this.addLog('Built', r.name, 'ok', r.title); } else this.addLog('Not built', r.name, 'error', r.error); }
+            }
+            if (this.opts.pdf || this.opts.history) {
+              const data = JSON.parse(py('explore.load(_s, None, None, _m, _rc)', { _s: JSON.stringify(sc), _m: JSON.stringify(S.mapping), _rc: JSON.stringify(S.rcmap) }));
+              if (this.opts.history) { const h = JSON.parse(py('explore.history_records()')); const recs = h.records.filter((r) => r.reconciled).map((r) => { const o = Object.assign({}, r); delete o.reconciled; o.id = recId(o); return o; });
+                if (recs.length) { await Store.upsert(recs); await refreshHistory(); } }
+              if (this.opts.pdf && data.rows.length) {
+                const st = JSON.parse(py('explore.story_json(_x)', { _x: JSON.stringify({ targets: Targets.get() }) }));
+                const out = pdfReport({ title: 'Daily Sales Summary', sub: `${dLabel(day)}   |   ${plural(data.locations.length, 'location')}`, rows: data.rows, files: data.files, story: st, flags: data.flags, watch: [...Watch.get()], fileName: `Sales_Summary_${day}.pdf` });
+                await this.saveOut(day.slice(0, 7), out.name, out.bytes); built++; this.addLog('Built', out.name, 'ok', 'PDF summary');
+              }
+            }
+          }
+          // 2) single files with their own report (Sales & Margin, Harvest weekly)
+          const singles = fresh.map((f) => f.name).filter((n) => ['margin', 'harvest', 'multi'].includes(this.seen[n].kind));
+          if (singles.length && this.opts.daily) { const ss = await this.stage(singles); const res = JSON.parse(py('engine.run(_c, "[]")', { _c: py('engine.describe(_p)', { _p: E.py.toPy(ss.map((x) => x.path)) }) }));
+            for (const r of res) { if (r.ok) { const sd = (this.seen[singles[0]].day || new Date().toISOString().slice(0, 10)).slice(0, 7); await this.saveOut(sd, r.name, E.py.FS.readFile(r.file)); built++; this.addLog('Built', r.name, 'ok', r.title); } else this.addLog('Not built', r.name, 'error', r.error); } }
+        }
+        // 3) weekly and monthly reports once a period is complete
+        const days = [...new Set(Object.values(this.seen).filter((x) => x.kind === 'daily' && x.day).map((x) => x.day))].sort(); const latest = days.at(-1);
+        const monday = (d) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
+        const addDays = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+        const period = async (key, names, label, sub) => {
+          const sig = names.length + ':' + names.map((n) => this.seen[n].size).reduce((a, b) => a + b, 0);
+          if (this.built[key] === sig) return;
+          const st = await this.stage(names);
+          py('explore.load(_s, None, None, _m, _rc)', { _s: JSON.stringify(st), _m: JSON.stringify(S.mapping), _rc: JSON.stringify(S.rcmap) });
+          const r = JSON.parse(py('explore.period_report(_x)', { _x: JSON.stringify({ targets: Targets.get() }) }));
+          await this.saveOut(sub, r.name, E.py.FS.readFile(r.file)); built++; this.addLog('Built', r.name, 'ok', label);
+          this.built[key] = sig; await Store.kvSet('auto_built', this.built);
+        };
+        if (latest && this.opts.weekly) for (const wk of [...new Set(days.map(monday))]) {
+          const fri = addDays(wk, 4); if (!(latest >= fri || days.includes(fri))) continue;
+          const names = Object.keys(this.seen).filter((n) => this.seen[n].kind === 'daily' && monday(this.seen[n].day) === wk);
+          if (names.length) await period('W:' + wk, names, 'Weekly report, week of ' + dLabel(wk), fri.slice(0, 7));
+        }
+        if (latest && this.opts.monthly) for (const m of [...new Set(days.map((d) => d.slice(0, 7)))]) {
+          if (latest.slice(0, 7) <= m) continue;
+          const names = Object.keys(this.seen).filter((n) => this.seen[n].kind === 'daily' && this.seen[n].day.startsWith(m));
+          if (names.length) await period('M:' + m, names, 'Monthly report, ' + new Date(m + '-15T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), m);
+        }
+        // 4) Friday forecast
+        if (this.opts.forecast && latest && new Date(latest + 'T12:00:00').getDay() === 5 && this.built['F:' + latest] !== '1' && HIST.length) {
+          const bwv = VENUES.map((v) => [v, new Set(HIST.filter((r) => venueOf(r.loc) === v).map((r) => r.date)).size]).sort((a, b) => b[1] - a[1])[0][0];
+          const R = JSON.parse(py('forecast.build(_r, _o)', { _r: JSON.stringify(HIST.filter((r) => venueOf(r.loc) === bwv)), _o: JSON.stringify({ horizon: 5 }) }));
+          if (R.ready) { const x = JSON.parse(py('forecast.export_xlsx(_f)', { _f: JSON.stringify(R) })); await this.saveOut(latest.slice(0, 7), x.name, E.py.FS.readFile(x.file)); built++; this.addLog('Built', x.name, 'ok', `${bwv} forecast`); }
+          this.built['F:' + latest] = '1'; await Store.kvSet('auto_built', this.built);
+        }
+        this.lastCheck = new Date(); if (fresh.length || built) this.addLog('Checked', `${plural(fresh.length, 'new file')}`, 'ok', `${plural(built, 'report')} saved`);
+        if (built) toast(`Automation saved ${plural(built, 'report')} to the Reports folder.`);
+      } catch (e) {
+        console.error(e); this.addLog('Problem', '', 'error', e && e.name === 'NotAllowedError' ? 'Folder permission was withdrawn. Click Reconnect.' : String(e && e.message || e));
+        if (e && e.name === 'NotAllowedError') this.granted = false;
+      } finally {
+        this.running = false; this.render();
+        if (S.files.length) await reload();   // the Live view gets its own data back
+      }
+    },
+    render() {
+      $('auUnsupported').hidden = this.supported; $('auConnect').disabled = !this.supported;
+      $('navAuto').hidden = !(this.dir && this.granted);
+      if (!this.dir) { $('auFolder').textContent = 'No folder yet'; $('auState').textContent = 'not connected'; $('auConnect').textContent = 'Connect a folder'; $('auRun').disabled = true; }
+      else { $('auFolder').textContent = '📁 ' + this.dir.name; $('auConnect').textContent = this.granted ? 'Change folder' : 'Reconnect folder';
+        $('auState').textContent = this.running ? 'checking…' : this.granted ? (this.lastCheck ? 'last checked ' + this.lastCheck.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'connected') : 'needs your OK: click Reconnect';
+        $('auRun').disabled = this.running || !this.granted || !E; }
+      const seenN = Object.keys(this.seen).length, builtN = this.log.filter((l) => l.what === 'Built').length;
+      const k = (lab, val, sub) => { const d = el('div', 'kpi'); d.append(el('span', '', lab), el('b', '', val), el('em', '', sub || '')); return d; };
+      $('auKpis').replaceChildren(k('Exports seen', num(seenN), 'in the folder'), k('Reports saved', num(builtN), 'in Reports/<month>'), k('Checks', this.opts.every ? `every ${this.opts.every} min` : 'manual', 'while the app is open'));
+      for (const i of $('auOpts').querySelectorAll('input[data-opt]')) i.checked = !!this.opts[i.dataset.opt];
+      $('auEvery').value = String(this.opts.every);
+      const th = el('thead'); th.innerHTML = '<tr><th>When</th><th>What</th><th>File</th><th>Details</th></tr>';
+      const tb = el('tbody');
+      for (const l of this.log.slice(0, 120)) { const tr = el('tr'); const d = new Date(l.at);
+        tr.append(el('td', '', d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })), el('td', l.status === 'error' ? 'neg' : '', l.what), el('td', '', l.file || ''), el('td', '', l.note || ''));
+        tb.append(tr); }
+      if (!this.log.length) { const tr = el('tr'); const td = el('td', '', 'Nothing yet. Connect a folder to start.'); td.colSpan = 4; tr.append(td); tb.append(tr); }
+      $('auLog').replaceChildren(th, tb);
+    },
+  };
+  window.__autoTest = (handle) => { Auto.dir = handle; Auto.granted = true; Auto.supported = true; Auto.render(); return Auto.run(); };   // used by automated tests only
+  $('auConnect').onclick = () => (Auto.dir && !Auto.granted ? Auto.reconnect() : Auto.connect());
+  $('auRun').onclick = () => Auto.run();
+  for (const i of $('auOpts').querySelectorAll('input[data-opt]')) i.onchange = () => { Auto.opts[i.dataset.opt] = i.checked; LS.set('srs_auto_opts', Auto.opts); };
+  $('auEvery').onchange = () => { Auto.opts.every = Number($('auEvery').value); LS.set('srs_auto_opts', Auto.opts); Auto.schedule(); Auto.render(); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Auto.dir && Auto.granted && Auto.opts.every > 0 && (!Auto.lastCheck || Date.now() - Auto.lastCheck > 60000)) Auto.run(); });
+
   // ================================================================ start
   (async () => {
-    await Store.open(); await refreshHistory();
-    const h = location.hash.slice(1); show(['forecast', 'reports', 'history'].includes(h) ? h : 'live');
+    await Store.open(); await refreshHistory(); await Auto.init();
+    const h = location.hash.slice(1); show(VIEWS.includes(h) ? h : 'live');
   })();
-  document.addEventListener('engine-ready', async () => { E = window.__engine; await intake(); if (!$('view-forecast').hidden) fcStatus(); });
+  document.addEventListener('engine-ready', async () => { E = window.__engine; await intake(); if (!$('view-forecast').hidden) fcStatus(); Auto.render(); if (Auto.dir && Auto.granted) Auto.run(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (S.data) renderView(); if (FC) renderForecast(); });
 })();
 </script>

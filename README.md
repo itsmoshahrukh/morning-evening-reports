@@ -10,6 +10,27 @@ downloaded as a clean Excel table. Revenue centers come from the register names 
 Filter by day/shift, location and venue; switch between sales, units, average price, add-ons, cost, profit and margin;
 search any item and open its deep dive (trend, locations, add-ons ordered with it). Download Excel or a PDF summary.
 
+**The story** – every view opens with a short written summary, headline insights and a *Worth a look* list
+(locations that dropped or jumped, items that stopped or started selling, behind-target warnings). The PDF summary
+and the Excel export carry the same story with charts. Pick *Compare* to set two periods side by side
+(this week vs last, this month vs last month); uneven periods are compared per trading day.
+
+**Pattern search** – `bar` finds every item with "bar" anywhere in its name, with its sales, units, price, locations
+and revenue centers. `bar coffee` needs both words, `bar | wrap` either, `-protein` excludes, `"iced latte"` is an
+exact phrase, `*` and `?` are wildcards, and `loc:`, `cat:`, `rc:`, `item:` limit to one field. Results export to PDF
+or Excel, and items can be starred to a watchlist.
+
+**Weekly, monthly and yearly reports** – load any number of exports (Week 1, Week 2…) and click *Period report* to
+merge them into one workbook. Each export goes into the month that holds most of its days (Sep W1, Sep W2, Oct W1…);
+weeks that cross a month are marked. Includes trends, location × period and item × period tables, and movers.
+
+**Targets** – set a monthly budget per location or in total; the app spreads it over the Monday–Friday trading days
+and shows pace in every view, PDF and report.
+
+**Automation** (Chrome or Edge) – connect a folder where you save exports. While the app is open it checks the folder,
+builds the daily reports and PDF summaries for new files, a weekly report after each Friday and a monthly report when a
+new month starts, and saves them into `Reports/YYYY-MM/` inside that folder.
+
 **Forecast** – every day you load is remembered in your browser. Once 10 trading days over 2 weeks are stored,
 click *Generate forecast* for the next 5 or 10 trading days by location and shift, with a prep list for the next day.
 The method is picked by testing each one on your own past days, and the typical error is shown.
