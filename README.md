@@ -18,7 +18,9 @@ and the Excel export carry the same story with charts. Pick *Compare* to set two
 **Pattern search** – `bar` finds every item with "bar" anywhere in its name, with its sales, units, price, locations
 and revenue centers. `bar coffee` needs both words, `bar | wrap` either, `-protein` excludes, `"iced latte"` is an
 exact phrase, `*` and `?` are wildcards, and `loc:`, `cat:`, `rc:`, `item:` limit to one field. Results export to PDF
-or Excel, and items can be starred to a watchlist.
+or Excel, and items can be starred to a watchlist. After building Excel reports, *Search these reports* finds items
+across every report just built. Every Excel workbook also has an **Item Search** sheet: type a word in the yellow box
+and every matching item is listed with its sales, units, average price and location.
 
 **Weekly, monthly and yearly reports** – load any number of exports (Week 1, Week 2…) and click *Period report* to
 merge them into one workbook. Each export goes into the month that holds most of its days (Sep W1, Sep W2, Oct W1…);

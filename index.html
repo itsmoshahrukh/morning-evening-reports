@@ -346,6 +346,22 @@ footer.fine { color: var(--muted); font-size: .8rem }
 .alerts li.warn::before { content: "!"; color: var(--warn-ink) }
 .alerts li small { color: var(--muted); font-weight: 600; margin-right: 4px }
 .searchcard { border-left: 4px solid var(--gold) }
+#rsBox { margin-top: 18px }
+.rsrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.rsrow .search { flex: 1 1 320px }
+.rsrow .btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2 }
+#rsOut .kpis { margin: 14px 0 }
+.rsgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px }
+.rsmain { max-height: 560px; overflow: auto; order: 2 }
+.rsside { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; order: 1 }
+.rsside table:empty { display: none }
+#rsTable td:first-child { min-width: 220px }
+#rsTable td:nth-child(-n+4), #rsTable th:nth-child(-n+4), #rsLoc td:first-child, #rsRep td:first-child { text-align: left; font-family: var(--f-body) }
+#rsOut .kpis { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) }
+#rsTable td:nth-child(n+5), #rsLoc td:nth-child(n+2), #rsRep td:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums }
+#rsTable td, #rsLoc td, #rsRep td { padding: 7px 12px; border-bottom: 1px solid var(--line) }
+#rsTable td small { display: block; color: var(--muted); font-size: .74rem }
+
 mark { background: var(--gold-soft); color: inherit; border-radius: 3px; padding: 0 1px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 60%, transparent) }
 .star { background: none; border: 0; cursor: pointer; font-size: 1.05rem; color: var(--muted); padding: 0 4px; line-height: 1 }
 .star.on { color: var(--gold) } .star:focus-visible { outline: 2px solid var(--teal) }
@@ -577,6 +593,27 @@ table.tgt td { vertical-align: middle }
       <section class="results" id="results" hidden>
         <div class="actions" style="justify-content:space-between"><h2>Reports</h2><button class="ghost" id="saveAll" hidden>Download all (.zip)</button></div>
         <div id="cards" class="results"></div>
+        <div class="card2 searchcard" id="rsBox">
+          <div class="hd"><h2>Search these reports</h2><span class="sub">Type a word to find every item with it anywhere in the name, in all the reports above</span></div>
+          <div class="bd">
+            <form class="rsrow" id="rsForm" autocomplete="off">
+              <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input id="rsQ" type="search" placeholder="e.g. bar   ·   bar | wrap   ·   bar -protein   ·   loc:Grill" aria-label="Search items in these reports"></div>
+              <button class="btn primary" type="submit" id="rsGo"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search</button>
+              <button class="btn ghost" type="button" id="rsXlsx" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download results</button>
+              <button class="btn ghost" type="button" id="rsClear" hidden>Clear</button>
+            </form>
+            <p class="hint">Several words must all match. <b>|</b> means either, <b>-word</b> leaves it out, <b>"exact phrase"</b>, <b>*</b> any letters. Every Excel report also has an <b>Item Search</b> sheet that works the same way.</p>
+            <div id="rsOut" hidden>
+              <div class="kpis" id="rsKpis"></div>
+              <div class="rsgrid">
+                <div class="tscroll rsmain"><table class="data" id="rsTable"></table></div>
+                <div class="rsside"><table class="data" id="rsLoc"></table><table class="data" id="rsRep"></table></div>
+              </div>
+              <p class="hint" id="rsMore"></p>
+            </div>
+          </div>
+        </div>
       </section>
       <footer class="fine">If the item totals don’t match the register’s category totals and grand total, the file is refused with the reason.</footer>
     </section>
@@ -786,12 +823,50 @@ table.tgt td { vertical-align: middle }
       const t0 = performance.now();
       const res = JSON.parse(py.runPython('engine.run(_cur, _prev)'));
       renderResults(res);
+      $('rsOut').hidden = true; $('rsXlsx').disabled = true; $('rsBox').hidden = !res.some((r) => r.ok);
       const ok = res.filter((r) => r.ok).length;
       $('status').textContent = ok + ' of ' + res.length + ' report' + (res.length > 1 ? 's' : '') + ' built in ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s.';
     } catch (e) {
       console.error(e); $('status').textContent = 'Something went wrong while building. Check that the files are Item Sales Detail exports.';
     }
     btn.disabled = false;
+  };
+
+  // ---- search the reports just built
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const num = (v) => Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  function hl(text, q) {
+    const words = (q.match(/"[^"]+"|\S+/g) || []).filter((w) => !w.startsWith('-') && w !== '|' && w.toUpperCase() !== 'OR')
+      .map((w) => w.replace(/^"|"$/g, '').replace(/^\w+:/, '')).flatMap((w) => w.split('|')).filter(Boolean)
+      .map((w) => w.replace(/[.+^${}()[\]\\]/g, '\\$&').replace(/\*/g, '\\S*').replace(/\?/g, '\\S'));
+    let h = esc(text);
+    if (!words.length) return h;
+    try { return h.replace(new RegExp('(' + words.join('|') + ')', 'gi'), '<mark>$1</mark>'); } catch (e) { return h; }
+  }
+  function runSearch() {
+    if (!state.py || !state.reports.length) return;
+    const q = $('rsQ').value.trim();
+    state.py.globals.set('_q', q);
+    const r = JSON.parse(state.py.runPython('engine.search(_q)'));
+    $('rsOut').hidden = false; $('rsClear').hidden = !q; $('rsXlsx').disabled = !r.count;
+    const k = (lab, val, sub) => `<div class="kpi"><span>${lab}</span><b>${val}</b><em>${sub || ''}</em></div>`;
+    $('rsKpis').innerHTML = k('Items found', num(r.items), r.count + ' line' + (r.count === 1 ? '' : 's')) + k('Sales', money(r.sales), (r.share * 100).toFixed(1) + '% of all sales')
+      + k('Units', num(r.units), '') + k('Avg price', money(r.avg), 'sales ÷ units');
+    if (!r.count) { $('rsTable').innerHTML = '<tbody><tr><td>Nothing matches “' + esc(q) + '”. Check the spelling or try fewer letters.</td></tr></tbody>'; $('rsLoc').innerHTML = ''; $('rsRep').innerHTML = ''; $('rsMore').textContent = ''; return; }
+    const multi = r.reports > 1;
+    $('rsTable').innerHTML = '<thead><tr><th>Item</th><th>Location</th><th>Category</th>' + (multi ? '<th>Report</th>' : '<th></th>') + '<th>Units</th><th>Sales</th><th>Avg price</th></tr></thead><tbody>'
+      + r.rows.map((x) => `<tr><td><b>${hl(x.item, q)}</b>${x.no ? `<small>#${esc(x.no)}</small>` : ''}</td><td>${esc(x.location)}</td><td>${esc(x.category)}</td><td>${multi ? esc(x.report) : ''}</td><td>${num(x.units)}</td><td>${money(x.sales)}</td><td>${money(x.avg)}</td></tr>`).join('') + '</tbody>';
+    const side = (title, list) => `<thead><tr><th>${title}</th><th>Units</th><th>Sales</th></tr></thead><tbody>` + list.map((x) => `<tr><td>${esc(x.name)}</td><td>${num(x.units)}</td><td>${money(x.sales)}</td></tr>`).join('') + '</tbody>';
+    $('rsLoc').innerHTML = side('By location', r.by_location);
+    $('rsRep').innerHTML = multi ? side('By report', r.by_report) : '';
+    $('rsMore').textContent = r.count > r.rows.length ? `Showing the top ${r.rows.length} of ${r.count} lines. Download the results to see them all.` : '';
+  }
+  $('rsForm').addEventListener('submit', (e) => { e.preventDefault(); runSearch(); });
+  $('rsClear').onclick = () => { $('rsQ').value = ''; runSearch(); $('rsQ').focus(); };
+  $('rsXlsx').onclick = () => {
+    try { state.py.globals.set('_q', $('rsQ').value.trim()); const f = state.py.runPython('engine.search_xlsx(_q)');
+      save(f.split('/').pop(), state.py.FS.readFile(f), document.createElement('span')); }
+    catch (e) { console.error(e); }
   };
 
   $('saveAll').onclick = (ev) => {
