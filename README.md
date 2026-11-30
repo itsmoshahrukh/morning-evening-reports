@@ -22,8 +22,8 @@ or Excel, and items can be starred to a watchlist. After building Excel reports,
 across every report just built. Every Excel workbook also has an **Item Search** sheet: type a word in the yellow box
 and every matching item is listed with its sales, units, average price and location.
 
-**Weekly, monthly and yearly reports** – load any number of exports (Week 1, Week 2…) and click *Period report* to
-merge them into one workbook. Each export goes into the month that holds most of its days (Sep W1, Sep W2, Oct W1…);
+**Merge reports** – open *Merge reports* in the sidebar, drop any number of exports (Week 1, Week 2…), tick the ones
+you want and click *Merge into one Excel report* (or *PDF summary*). Each export goes into the month that holds most of its days (Sep W1, Sep W2, Oct W1…);
 weeks that cross a month are marked. Includes trends, location × period and item × period tables, and movers.
 
 **Targets** – set a monthly budget per location or in total; the app spreads it over the Monday–Friday trading days

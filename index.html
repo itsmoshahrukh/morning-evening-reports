@@ -13,29 +13,29 @@
 <title>Sales Report Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
-/* Layout: navy sidebar with four views (Live report, Forecast, Excel reports, History); each view is a page head,
+/* Layout: light sidebar with four views (Live report, Forecast, Excel reports, History); each view is a page head,
    a sticky filter bar where needed, then cards on a cool grey ground. Collapses to a top bar on phones. */
 :root {
-  --bg: #eef1f5; --panel: #ffffff; --panel-2: #f6f8fb; --ink: #1a2436; --muted: #5b6880; --line: #dbe1ea; --line-2: #e8ecf2;
-  --navy: #1f2a44; --navy-2: #2a3758; --teal: #2a9d8f; --teal-2: #21867a; --teal-soft: #e2f3f0; --gold: #e9c46a; --gold-soft: #fbf3dc;
-  --coral: #e76f51; --slate: #5b6b82; --up: #1f8a5b; --down: #c4452f; --warn-bg: #fdf3e1; --warn-ink: #8a5a0b; --err-bg: #fbe9e6;
-  --band-ink: #ffffff; --band-sub: #b9c4d6; --shadow: 0 1px 2px rgba(20, 32, 56, .06), 0 4px 14px rgba(20, 32, 56, .05);
-  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-head: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
-  --f-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --bg: #f3f4f2; --panel: #ffffff; --panel-2: #f8f8f6; --ink: #24272c; --muted: #6a6f78; --line: #e2e3df; --line-2: #ecedea;
+  --navy: #2a2d33; --navy-2: #5e6b78; --teal: #7b2d3b; --teal-2: #662432; --teal-soft: #f4eaec; --gold: #b89b5e; --gold-soft: #f6efe0;
+  --coral: #a8452f; --slate: #6e7a86; --up: #3c6e57; --down: #a8452f; --warn-bg: #f7f0df; --warn-ink: #7d5c17; --err-bg: #f8ebe7;
+  --band-ink: #24272c; --band-sub: #6a6f78; --shadow: 0 1px 2px rgba(36, 39, 44, .04); --on-accent: #ffffff;
+  --f-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-head: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-num: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0f141c; --panel: #171e2a; --panel-2: #1c2433; --ink: #e6ebf2; --muted: #9aa6b8; --line: #2a3445; --line-2: #222b3a;
-  --navy: #0a101b; --navy-2: #141c2c; --teal: #46b8a9; --teal-2: #5cc7b8; --teal-soft: #163330; --gold: #e9c46a; --gold-soft: #2e2814;
-  --coral: #f08a6e; --slate: #8b9ab0; --up: #4cc38a; --down: #f0806b; --warn-bg: #2f2614; --warn-ink: #f0c56d; --err-bg: #35201d;
-  --band-ink: #ffffff; --band-sub: #a3afc2; --shadow: 0 1px 2px rgba(0,0,0,.3); color-scheme: dark } }
+  --bg: #17191c; --panel: #1f2226; --panel-2: #24282c; --ink: #e8e9e6; --muted: #a2a7ad; --line: #33373c; --line-2: #2a2e33;
+  --navy: #101214; --navy-2: #8c99a6; --teal: #d78c99; --teal-2: #e3a3ae; --teal-soft: #3a252a; --gold: #cdb57f; --gold-soft: #332c1d;
+  --coral: #e08e76; --slate: #96a2ad; --up: #7fb89a; --down: #e08e76; --warn-bg: #30291a; --warn-ink: #e3c47e; --err-bg: #36231f;
+  --band-ink: #e8e9e6; --band-sub: #a2a7ad; --shadow: none; --on-accent: #1d1f22; color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #0f141c; --panel: #171e2a; --panel-2: #1c2433; --ink: #e6ebf2; --muted: #9aa6b8; --line: #2a3445; --line-2: #222b3a;
-  --navy: #0a101b; --navy-2: #141c2c; --teal: #46b8a9; --teal-2: #5cc7b8; --teal-soft: #163330; --gold: #e9c46a; --gold-soft: #2e2814;
-  --coral: #f08a6e; --slate: #8b9ab0; --up: #4cc38a; --down: #f0806b; --warn-bg: #2f2614; --warn-ink: #f0c56d; --err-bg: #35201d;
-  --band-ink: #ffffff; --band-sub: #a3afc2; --shadow: 0 1px 2px rgba(0,0,0,.3); color-scheme: dark }
+  --bg: #17191c; --panel: #1f2226; --panel-2: #24282c; --ink: #e8e9e6; --muted: #a2a7ad; --line: #33373c; --line-2: #2a2e33;
+  --navy: #101214; --navy-2: #8c99a6; --teal: #d78c99; --teal-2: #e3a3ae; --teal-soft: #3a252a; --gold: #cdb57f; --gold-soft: #332c1d;
+  --coral: #e08e76; --slate: #96a2ad; --up: #7fb89a; --down: #e08e76; --warn-bg: #30291a; --warn-ink: #e3c47e; --err-bg: #36231f;
+  --band-ink: #e8e9e6; --band-sub: #a2a7ad; --shadow: none; --on-accent: #1d1f22; color-scheme: dark }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 html, body { height: 100% }
@@ -379,20 +379,124 @@ table.tgt td { vertical-align: middle }
 .busy div { background: var(--panel); border-radius: 12px; padding: 16px 22px; box-shadow: var(--shadow); font-weight: 600; display: flex; gap: 12px; align-items: center }
 .spin { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--teal); animation: spin .8s linear infinite }
 @keyframes spin { to { transform: rotate(360deg) } }
+
+/* ---------- merge */
+.mgdrop { display: flex; gap: 18px; align-items: center; padding: 26px 24px; border: 1.5px dashed var(--line); cursor: pointer; box-shadow: none; transition: border-color .15s, background .15s }
+.mgdrop:hover, .mgdrop.over { border-color: var(--teal); background: var(--teal-soft) }
+.mgdrop svg { width: 46px; height: 46px; flex: none; fill: var(--panel); stroke: var(--muted); stroke-width: 1.5 }
+.mgdrop b { display: block; font-size: 1.02rem; margin-bottom: 2px }
+.mgdrop span { color: var(--muted); font-size: .9rem }
+.mgdrop.compact { padding: 12px 18px } .mgdrop.compact svg { width: 30px; height: 30px } .mgdrop.compact span { font-size: .84rem }
+.mggrid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 18px; align-items: start }
+@media (max-width: 980px) { .mggrid { grid-template-columns: minmax(0, 1fr) } }
+.mgsum { position: sticky; top: 16px }
+.mgkind { margin: 0; color: var(--muted); font-size: .88rem }
+.mgtotal { margin: 2px 0 0; font-family: var(--f-head); font-size: 2.4rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums lining-nums }
+.mgcv { height: 170px; margin: 14px 0 6px }
+.mgfacts { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 10px 0 14px; font-size: .88rem }
+.mgfacts dt { color: var(--muted) } .mgfacts dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums }
+.mgactions { display: grid; gap: 8px; margin-bottom: 10px }
+.mgactions .btn { justify-content: center; padding: 11px 15px }
+.mgmonth + .mgmonth { margin-top: 18px }
+.mgmonth > header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 0 2px 8px; border-bottom: 1px solid var(--line) }
+.mgmonth > header h3 { margin: 0; font-size: 1.15rem }
+.mgmonth > header span { color: var(--muted); font-size: .84rem; font-variant-numeric: tabular-nums }
+.mgrow { display: grid; grid-template-columns: 22px 64px minmax(0, 1fr) minmax(70px, 140px) 96px; gap: 12px; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--line-2); cursor: pointer; transition: opacity .15s, background .12s; border-radius: 6px }
+.mgrow:hover { background: var(--panel-2) }
+.mgrow input { accent-color: var(--teal); width: 16px; height: 16px; margin: 0 }
+.mgrow .wk { font-weight: 600; font-size: .9rem }
+.mgrow .dt { min-width: 0 } .mgrow .dt b { display: block; font-weight: 500; font-size: .92rem } .mgrow .dt small { color: var(--muted); font-size: .8rem }
+.mgrow .bar { height: 6px; background: var(--line-2); border-radius: 3px; overflow: hidden } .mgrow .bar i { display: block; height: 100%; background: var(--teal); border-radius: 3px; transition: width .25s }
+.mgrow .amt { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums }
+.mgrow.off { opacity: .45 } .mgrow.off .bar i { background: var(--slate) }
+.mgrow .x2 { color: var(--warn-ink); font-size: .76rem }
+@media (max-width: 560px) { .mgrow { grid-template-columns: 22px 54px minmax(0, 1fr) 84px } .mgrow .bar { display: none } }
+
+/* ================================================================ refined skin */
+body { font-size: 15px; -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 0 }
+h1, h2, h3 { font-weight: 600; letter-spacing: 0 }
+.card2 > .hd h2, .tray h2, .results h2, .hero aside h3, details.fold > summary { font-family: var(--f-body); font-weight: 600; font-size: .98rem; letter-spacing: -.005em }
+.pagehead h1 { font-size: 2rem; font-weight: 600; letter-spacing: -.01em }
+.num, .kpi b, table.data td, .mini td, .fig b, .bignum, .chk .v, .file .amt, .nav .count { font-variant-numeric: tabular-nums lining-nums }
+
+/* sidebar: quiet, light */
+.side-nav { background: var(--panel); border-right: 1px solid var(--line) }
+.brand b { font-family: var(--f-head); font-size: 1.12rem; font-weight: 600; color: var(--ink) }
+.brand small { color: var(--muted) }
+.nav button { color: var(--muted); border-radius: 8px; transition: background .12s, color .12s }
+.nav button:hover { background: var(--panel-2); color: var(--ink) }
+.nav button[aria-current="page"] { background: var(--teal-soft); color: var(--teal); box-shadow: none; font-weight: 600 }
+.nav button:focus-visible { outline: 2px solid var(--teal) }
+.nav .count { background: var(--line-2); color: var(--muted) }
+.nav .sep { height: 1px; background: var(--line); margin: 8px 10px }
+.engine { background: var(--panel-2); border-color: var(--line); color: var(--muted) }
+.engine.ready .dot { background: var(--up) }
+.privacy { color: var(--muted) }
+@media (max-width: 900px) { .nav button[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--teal) } }
+
+/* surfaces */
+.card2, .tray, .card, .kpi, .steps li { border-radius: 12px; box-shadow: var(--shadow) }
+.filterbar { border-radius: 12px; box-shadow: 0 1px 0 var(--line-2) }
+.btn, button.primary, button.ghost { border-radius: 8px; font-weight: 600; transition: background .12s, border-color .12s, color .12s, transform .08s }
+.btn:active:not(:disabled), button.primary:active:not(:disabled) { transform: translateY(1px) }
+.chip { border-radius: 8px; background: var(--panel) }
+.seg button[aria-pressed="true"] { color: var(--ink); box-shadow: 0 0 0 1px var(--line) }
+
+.btn.primary, button.primary { color: var(--on-accent) }
+.mgrow .wk { white-space: nowrap }
+.fchip .k { background: var(--panel); color: var(--muted); border: 1px solid var(--line) }
+.fchip button.xl { background: transparent; color: var(--teal); border: 1px solid var(--line) }
+.fchip button.xl:hover { background: var(--teal); color: var(--on-accent) }
+/* labels in sentence case, not shouting */
+.eyebrow, .kpi span, table.data th, .mini th, .panel .grp, .fig span, .mlabel, .lvl, .tag, .fchip .k, .fchip button.xl, .maprow.guess .cat::after { text-transform: none; letter-spacing: 0 }
+.kpi span { font-size: .8rem; font-weight: 500 }
+table.data th, .mini th { font-size: .78rem; font-weight: 600 }
+.panel .grp, .mlabel { font-size: .8rem; font-weight: 600 }
+.fig span { font-size: .78rem }
+.lvl, .tag, .fchip .k, .fchip button.xl { font-size: .74rem; font-weight: 600 }
+
+/* KPIs: number first, no stripes */
+.kpi::before { display: none }
+.kpi { padding: 14px 16px }
+.kpi b { font-size: 1.5rem; font-weight: 600; letter-spacing: -.01em; margin-top: 2px }
+.kpi.txt b { font-size: 1rem }
+
+/* story reads like a report paragraph */
+.storycard { border-left: 0 }
+.story-main p { font-family: var(--f-head); font-size: 1.12rem; line-height: 1.55; color: var(--ink) }
+.story-main p b { font-family: var(--f-head); font-weight: 600 }
+.searchcard { border-left: 0 }
+.alerts li.warn::before { color: var(--gold) }
+mark { background: var(--gold-soft); box-shadow: none; border-bottom: 1.5px solid var(--gold); border-radius: 2px }
+
+.progress > i { background: var(--teal) }
+table.data td .bar { background: var(--slate); opacity: .55 }
+table.data tbody tr:hover td { background: var(--panel-2) }
+.hero .dropbig { border: 1.5px dashed var(--line) }
+.dropbig svg, .knows svg { stroke: var(--muted) }
+.steps li::before { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line) }
+.drawer .dh { background: var(--navy); color: #fff }
+.drawer .dh p { color: #b9bdc3 }
+.toast { background: var(--navy) }
+.view { animation: viewin .18s ease-out }
+@keyframes viewin { from { opacity: 0; transform: translateY(4px) } }
+@media (prefers-reduced-motion: reduce) { .view { animation: none } }
 </style>
 
 <div class="shell">
   <nav class="side-nav" aria-label="Main">
     <div class="brand">
-      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#2a3758"/><rect x="7" y="17" width="5" height="10" rx="1.2" fill="#2a9d8f"/><rect x="14.5" y="12" width="5" height="15" rx="1.2" fill="#2a9d8f"/><rect x="22" y="6.5" width="5" height="20.5" rx="1.2" fill="#e9c46a"/></svg>
-      <div><b>Sales Report Studio</b><small>UMass Dining · Transact exports</small></div>
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#7b2d3b"/><rect x="8" y="18" width="4" height="9" rx="1" fill="#f4eaec"/><rect x="15" y="13" width="4" height="14" rx="1" fill="#f4eaec"/><rect x="22" y="8" width="4" height="19" rx="1" fill="#f4eaec" opacity=".7"/></svg>
+      <div><b>Sales Report Studio</b><small>UMass Dining</small></div>
     </div>
     <div class="nav" role="tablist" aria-label="Views">
       <button type="button" data-view="live" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Live report</button>
+      <button type="button" data-view="merge"><svg viewBox="0 0 24 24"><path d="M6 3v6a6 6 0 0 0 6 6h0a6 6 0 0 1 6 6v0"/><path d="M18 3v6a6 6 0 0 1-6 6"/><path d="M3 6l3-3 3 3M15 6l3-3 3 3"/></svg>Merge reports<span class="count" id="navMerge" hidden>0</span></button>
+      <button type="button" data-view="reports"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg>Shift reports</button>
+      <div class="sep" role="presentation"></div>
       <button type="button" data-view="forecast"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>Forecast</button>
-      <button type="button" data-view="automation"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Automation<span class="count" id="navAuto" hidden>on</span></button>
       <button type="button" data-view="targets"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Targets</button>
-      <button type="button" data-view="reports"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg>Excel reports</button>
+      <button type="button" data-view="automation"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Automation<span class="count" id="navAuto" hidden>on</span></button>
       <button type="button" data-view="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History<span class="count" id="navHist">0</span></button>
     </div>
     <div class="side-foot">
@@ -408,7 +512,7 @@ table.tgt td { vertical-align: middle }
         <div><h1>Live report</h1><p id="lvSub">Drop any Transact export to see it live: Blue Wall, Harvest, cafes or any other location, with or without costs.</p></div>
         <div class="actions">
           <button class="btn ghost" id="lvPdf" type="button" disabled><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>PDF summary</button>
-          <button class="btn ghost" id="lvPeriod" type="button" hidden title="Merge every loaded export into one weekly / monthly / yearly workbook"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Period report</button>
+          <button class="btn ghost" id="lvPeriod" type="button" hidden title="Pick which exports to merge into one weekly, monthly or yearly report"><svg viewBox="0 0 24 24"><path d="M6 3v6a6 6 0 0 0 6 6a6 6 0 0 1 6 6"/><path d="M18 3v6a6 6 0 0 1-6 6"/></svg>Merge reports</button>
           <button class="btn primary" id="lvXlsx" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Excel</button>
         </div>
       </div>
@@ -558,6 +662,40 @@ table.tgt td { vertical-align: middle }
       <div class="card2"><div class="hd"><h2>Activity</h2><span class="sub">newest first</span></div><div class="bd" style="padding:8px 0 0"><div class="tscroll" style="max-height:420px"><table class="data" id="auLog"></table></div></div></div>
     </section>
 
+
+    <!-- ================= MERGE ================= -->
+    <section class="view" id="view-merge" hidden>
+      <div class="pagehead">
+        <div><h1>Merge reports</h1><p>Combine weekly or monthly exports into one report. Each export goes into the month that holds most of its days, so September weeks sit under September and October weeks under October.</p></div>
+        <div class="actions"><label class="btn ghost" for="mgIn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add exports</label><input type="file" id="mgIn" class="sr-file" multiple accept=".xls,.xlsx,.csv,.pdf"></div>
+      </div>
+      <label class="card2 mgdrop" id="mgDrop" for="mgIn">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="22" height="28" rx="3"/><rect x="17" y="14" width="22" height="28" rx="3"/><path d="M23 28h10M28 23v10"/></svg>
+        <span><b>Drop your weekly exports here</b>Week 1, Week 2 and so on, from one month or several. Excel, CSV or PDF. They stay on this device.</span>
+      </label>
+      <div class="mggrid" id="mgBody" hidden>
+        <div class="card2 mgtimeline">
+          <div class="hd"><h2>Exports by month</h2><span class="sub"><button class="link" type="button" id="mgAll">Select all</button> &nbsp; <button class="link" type="button" id="mgNone">Clear</button></span></div>
+          <div class="bd" id="mgList"></div>
+        </div>
+        <aside class="card2 mgsum" aria-live="polite">
+          <div class="bd">
+            <p class="mgkind" id="mgKind">Monthly report</p>
+            <p class="mgtotal" id="mgTotal">$0</p>
+            <p class="hint" id="mgRange"></p>
+            <div class="cv mgcv"><canvas id="chMerge" aria-label="Sales of the selected exports"></canvas></div>
+            <dl class="mgfacts" id="mgFacts"></dl>
+            <p class="note" id="mgNote" hidden></p>
+            <div class="mgactions">
+              <button class="btn primary" type="button" id="mgGo"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Merge into one Excel report</button>
+              <button class="btn ghost" type="button" id="mgPdf">PDF summary</button>
+            </div>
+            <p class="hint">The report has a summary with the story, month and week trends, locations and items by period, an Item Search sheet, and every line as data.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <!-- ================= TARGETS ================= -->
     <section class="view" id="view-targets" hidden>
       <div class="pagehead">
@@ -570,7 +708,7 @@ table.tgt td { vertical-align: middle }
 
     <!-- ================= EXCEL REPORTS (built-in report formats) ================= -->
     <section class="view" id="view-reports" hidden>
-      <div class="pagehead"><div><h1>Excel reports</h1><p>The standard report formats: Blue Wall Morning and Evening shifts, Harvest weekly, and Sales &amp; Margin for any “with Cost” export.</p></div></div>
+      <div class="pagehead"><div><h1>Shift reports</h1><p>The standard report formats: Blue Wall Morning and Evening shifts, Harvest weekly, and Sales &amp; Margin for any “with Cost” export.</p></div></div>
       <ol class="steps">
         <li><b>Exports to report on.</b> Morning and Evening together is fine; they become separate reports. A station-only export (like Yum Bakery) is merged into its shift.</li>
         <li><b>Comparison exports</b> (optional). The previous trading day or the same day last week. Each shift is matched to its shift.</li>
@@ -908,7 +1046,7 @@ table.tgt td { vertical-align: middle }
   const METRICS = [['sales', 'Sales'], ['units', 'Units'], ['avg', 'Avg price'], ['addon', 'Add-ons'], ['cost', 'Cost'], ['profit', 'Profit'], ['margin', 'Margin']];
   const GROUPS = [['location', 'Location'], ['rc', 'Revenue center'], ['item', 'Item'], ['category', 'Category'], ['group', 'Menu group'], ['day', 'Export'], ['week', 'Week'], ['month', 'Month'], ['year', 'Year'], ['venue', 'Venue']];
   const COSTM = new Set(['cost', 'profit', 'margin']);
-  const VIEWS = ['live', 'forecast', 'automation', 'targets', 'reports', 'history'];
+  const VIEWS = ['live', 'merge', 'forecast', 'automation', 'targets', 'reports', 'history'];
   const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ---------------------------------------------------------------- pattern search (same rules as the Excel/PDF engine)
@@ -1004,6 +1142,7 @@ table.tgt td { vertical-align: middle }
     if (view === 'history') renderHistory();
     if (view === 'targets') renderTargets();
     if (view === 'automation') Auto.render();
+    if (view === 'merge') renderMerge();
     if (view === 'live') setTimeout(() => charts.forEach((c) => c.resize()), 0);
   }
   for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => show(b.dataset.view);
@@ -1105,13 +1244,14 @@ table.tgt td { vertical-align: middle }
 
   // ---------- render live
   function renderLive() {
+    renderMerge();
     const has = !!S.data; $('lvEmpty').hidden = has || !!S.files.length; $('lvLoaded').hidden = !has;
     $('lvXlsx').disabled = $('lvPdf').disabled = !has;
     if (!has) { $('lvSub').textContent = 'Drop any Transact export to see it live: Blue Wall, Harvest, cafes or any other location, with or without costs.'; return; }
     const fs = S.data.files; const first = [...fs].sort((a, b) => a.sort.localeCompare(b.sort))[0], last = [...fs].sort((a, b) => a.sort.localeCompare(b.sort)).at(-1);
     const nrc = new Set(fs.map((f) => f.rc)).size;
     $('lvSub').textContent = `${plural(fs.length, 'export')} · ${periodText(fs)} · ${plural(S.data.locations.length, 'location')}${nrc > 1 ? ' · ' + plural(nrc, 'revenue center') : ''}`;
-    $('lvPeriod').hidden = !(new Set(fs.map((f) => f.week)).size > 1 || fs.some((f) => ['Week', 'Month', 'Year'].includes(f.shift)) && fs.length > 1);
+    $('lvPeriod').hidden = fs.length < 2;
     renderStrip(); renderFilters(); renderView(); renderFlags(); renderMap(); renderColPick();
   }
   function renderStrip() {
@@ -1606,10 +1746,97 @@ table.tgt td { vertical-align: middle }
     try { const r = await busy('Building the Excel file…', async () => JSON.parse(py('explore.export(_x)', { _x: JSON.stringify(sel) })));
       await saveFile(r.name, E.py.FS.readFile(r.file)); } catch (e) { console.error(e); toast('This view could not be exported.'); }
   };
-  $('lvPeriod').onclick = async () => {
-    if (!S.data) return;
-    try { const r = await busy('Merging the exports into one report…', async () => JSON.parse(py('explore.period_report(_x)', { _x: JSON.stringify(currentSel({ fids: [...S.fids] })) })));
-      await saveFile(r.name, E.py.FS.readFile(r.file)); } catch (e) { console.error(e); toast('The period report could not be built.'); }
+  $('lvPeriod').onclick = () => show('merge');
+
+  // ================================================================ MERGE
+  const MG = { off: new Set(), shown: 0 };
+  function mgFiles() { return S.data ? [...S.data.files].sort((a, b) => a.sort.localeCompare(b.sort)) : []; }
+  function mgSel() { return mgFiles().filter((f) => !MG.off.has(f.name)); }
+  function mgSelJson() {
+    const sel = currentSel({ fids: mgSel().map((f) => f.id), search: '' }); delete sel.compare; delete sel.hist_base; return sel;
+  }
+  function tween(node, to) {
+    const from = MG.shown, t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 380;
+    const step = (t) => { const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
+      node.textContent = money0(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); else MG.shown = to; };
+    requestAnimationFrame(step);
+  }
+  function renderMerge() {
+    const fs = mgFiles(); const n = fs.length;
+    $('navMerge').hidden = n < 2; $('navMerge').textContent = n;
+    $('mgDrop').classList.toggle('compact', n > 0); $('mgBody').hidden = !n;
+    if (!n) return;
+    const max = Math.max(...fs.map((f) => f.sales), 1);
+    const months = []; for (const f of fs) { let m = months.find((x) => x.key === f.month); if (!m) months.push(m = { key: f.month, label: f.month_label, fs: [] }); m.fs.push(f); }
+    const box = $('mgList'); box.replaceChildren();
+    for (const m of months) {
+      const sec = el('section', 'mgmonth'); const hd = el('header');
+      const h3 = el('h3', '', m.label); const sum = el('span'); sum.dataset.month = m.key; hd.append(h3, sum); sec.append(hd);
+      for (const f of m.fs) {
+        const row = el('label', 'mgrow'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = !MG.off.has(f.name);
+        cb.setAttribute('aria-label', `Include ${f.week_label}, ${f.label}`);
+        cb.onchange = () => { cb.checked ? MG.off.delete(f.name) : MG.off.add(f.name); row.classList.toggle('off', !cb.checked); mgSummary(); };
+        const multi = f.day !== f.end;
+        const wk = el('span', 'wk', multi ? f.week_label + (f.crosses ? '*' : '') : f.week_label);
+        const dt = el('span', 'dt'); dt.append(el('b', '', f.label));
+        const days = Math.round((new Date(f.end) - new Date(f.day)) / 864e5) + 1;
+        const small = el('small', '', `${f.rc}${multi ? ` · ${days} days` : ''}`); dt.append(small);
+        if (f.crosses) dt.append(el('small', 'x2', ` · runs into the next month; counted in ${f.month_label}`));
+        const bar = el('span', 'bar'); const bi = el('i'); bi.style.width = (100 * f.sales / max).toFixed(1) + '%'; bar.append(bi);
+        row.append(cb, wk, dt, bar, el('span', 'amt', money0(f.sales))); row.classList.toggle('off', !cb.checked); row.title = f.name;
+        sec.append(row);
+      }
+      box.append(sec);
+    }
+    mgSummary();
+  }
+  function mgSummary() {
+    const fs = mgFiles(), sel = mgSel();
+    for (const sp of document.querySelectorAll('#mgList header span')) {
+      const all = fs.filter((f) => f.month === sp.dataset.month), on = all.filter((f) => !MG.off.has(f.name));
+      sp.textContent = `${on.length} of ${plural(all.length, 'export')} · ${money0(on.reduce((a, f) => a + f.sales, 0))}`;
+    }
+    const months = new Set(sel.map((f) => f.month)), years = new Set(sel.map((f) => f.year)), weeks = new Set(sel.map((f) => f.week));
+    const kind = years.size >= 2 ? 'Yearly report' : months.size >= 2 ? 'Monthly report' : 'Weekly report';
+    const total = sel.reduce((a, f) => a + f.sales, 0);
+    $('mgKind').textContent = sel.length ? `${kind} · ${plural(sel.length, 'export')}` : 'Nothing selected';
+    tween($('mgTotal'), total);
+    if (sel.length) {
+      const d0 = sel[0].day, d1 = sel.reduce((a, f) => (f.end > a ? f.end : a), sel[0].end);
+      const fmt = (d) => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      $('mgRange').textContent = `${fmt(d0)} to ${fmt(d1)}`;
+    } else $('mgRange').textContent = 'Tick the exports you want in the report.';
+    const dl = $('mgFacts'); dl.replaceChildren();
+    const fact = (k, v) => dl.append(el('dt', '', k), el('dd', '', v));
+    fact('Months', String(months.size)); fact('Weeks', String(weeks.size));
+    if (weeks.size) fact('Average per week', money0(total / weeks.size));
+    const best = sel.reduce((a, f) => (!a || f.sales > a.sales ? f : a), null); if (best && sel.length > 1) fact('Best', `${best.week_label} · ${money0(best.sales)}`);
+    const allL = S.data && S.locs.size === S.data.locations.length;
+    const note = $('mgNote'); note.hidden = allL !== false;
+    if (!allL && S.data) note.textContent = `Only the ${S.locs.size} locations picked in Live report are included. Pick all locations there to merge everything.`;
+    $('mgGo').disabled = $('mgPdf').disabled = !sel.length;
+    const c = chart('chMerge', { type: 'bar', data: { labels: sel.map((f) => f.day !== f.end ? f.week_label : f.label), datasets: [{ data: sel.map((f) => f.sales), backgroundColor: sel.map((f, i) => css('--teal')), borderRadius: 3, maxBarThickness: 34 }] },
+      options: Object.assign(baseOpts(false, money0, SHORT.money), { animation: { duration: 260 }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (x) => money0(x.raw) } } } }) });
+  }
+  $('mgIn').addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; });
+  wireDrop($('mgDrop'), addFiles);
+  $('mgAll').onclick = () => { MG.off.clear(); renderMerge(); };
+  $('mgNone').onclick = () => { for (const f of mgFiles()) MG.off.add(f.name); renderMerge(); };
+  $('mgGo').onclick = async () => {
+    if (!mgSel().length) return;
+    try { const r = await busy('Merging the exports into one report…', async () => JSON.parse(py('explore.period_report(_x)', { _x: JSON.stringify(mgSelJson()) })));
+      await saveFile(r.name, E.py.FS.readFile(r.file)); toast('Merged report saved: ' + r.name); } catch (e) { console.error(e); toast('The merged report could not be built.'); }
+  };
+  $('mgPdf').onclick = async () => {
+    const sel = mgSel(); if (!sel.length) return;
+    try { const out = await busy('Building the PDF…', async () => {
+        const ids = new Set(sel.map((f) => f.id)); const rows = rowsInView({ fids: ids, ignoreSearch: true });
+        const story = JSON.parse(py('explore.story_json(_x)', { _x: JSON.stringify(mgSelJson()) }));
+        const d0 = sel[0].day, d1 = sel.reduce((a, f) => (f.end > a ? f.end : a), sel[0].end);
+        const kind = new Set(sel.map((f) => f.year)).size > 1 ? 'Yearly' : new Set(sel.map((f) => f.month)).size > 1 ? 'Monthly' : 'Weekly';
+        return pdfReport({ title: `${kind} Sales Report`, sub: `${plural(sel.length, 'export')} merged   |   ${periodText(sel)}`, rows, files: S.data.files, base: null, baseLabel: '', story,
+          flags: S.data.flags, watch: [...Watch.get()], cmpHist: null, fileName: `${kind}_Sales_Report_${d0}_to_${d1}.pdf` }); });
+      await saveFile(out.name, out.bytes); } catch (e) { console.error(e); toast('The PDF could not be built.'); }
   };
   $('lvPdf').onclick = async () => { if (!S.data || !rowsInView().length) { toast('Nothing to export with the current filters.'); return; }
     try { const { name, bytes } = await busy('Building the PDF…', async () => pdfLive()); await saveFile(name, bytes); } catch (e) { console.error(e); toast('The PDF could not be built.'); } };
@@ -1620,43 +1847,43 @@ table.tgt td { vertical-align: middle }
     const { jsPDF } = window.jspdf; const doc = new jsPDF({ unit: 'pt', format: 'letter' });
     const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 40;
     const P = { doc, W, H, M, y: 0 };
-    P.header = () => { doc.setFillColor(31, 42, 68); doc.rect(0, 0, W, 74, 'F'); doc.setFillColor(233, 196, 106); doc.rect(0, 74, W, 3, 'F');
+    P.header = () => { doc.setFillColor(42, 45, 51); doc.rect(0, 0, W, 74, 'F'); doc.setFillColor(123, 45, 59); doc.rect(0, 74, W, 3, 'F');
       doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text(asc(title), M, 38);
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(201, 210, 223); doc.text(asc(sub), M, 57, { maxWidth: W - 2 * M }); P.y = 100; };
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(200, 203, 208); doc.text(asc(sub), M, 57, { maxWidth: W - 2 * M }); P.y = 100; };
     P.need = (h) => { if (P.y + h > H - 46) { doc.addPage(); P.y = 46; } };
-    P.h2 = (t, keep = 75) => { P.need(keep); doc.setFont('helvetica', 'bold'); doc.setFontSize(12.5); doc.setTextColor(31, 42, 68); doc.text(asc(t), M, P.y); doc.setDrawColor(42, 157, 143); doc.setLineWidth(1.2); doc.line(M, P.y + 5, W - M, P.y + 5); P.y += 20; };
+    P.h2 = (t, keep = 75) => { P.need(keep); doc.setFont('helvetica', 'bold'); doc.setFontSize(12.5); doc.setTextColor(36, 39, 44); doc.text(asc(t), M, P.y); doc.setDrawColor(123, 45, 59); doc.setLineWidth(1.2); doc.line(M, P.y + 5, W - M, P.y + 5); P.y += 20; };
     P.kpis = (items) => { const per = 4, gap = 10, w = (W - 2 * M - gap * (per - 1)) / per, h = 52;
       items.forEach((it, i) => { if (i % per === 0) { P.need(h + 10); if (i) P.y += h + gap; } const x = M + (i % per) * (w + gap);
-        doc.setFillColor(244, 246, 249); doc.roundedRect(x, P.y, w, h, 5, 5, 'F'); doc.setFillColor(...(it.c || [42, 157, 143])); doc.rect(x, P.y + 6, 3, h - 12, 'F');
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(91, 104, 128); doc.text(asc(it.l).toUpperCase(), x + 12, P.y + 16);
-        doc.setFontSize(14.5); doc.setTextColor(26, 36, 54); doc.text(asc(it.v), x + 12, P.y + 35);
-        if (it.s) { doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(91, 104, 128); doc.text(asc(it.s), x + 12, P.y + 46, { maxWidth: w - 16 }); } });
+        doc.setFillColor(246, 246, 244); doc.roundedRect(x, P.y, w, h, 5, 5, 'F'); doc.setFillColor(...(it.c || [123, 45, 59])); doc.rect(x, P.y + 6, 3, h - 12, 'F');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(106, 111, 120); doc.text(asc(it.l).toUpperCase(), x + 12, P.y + 16);
+        doc.setFontSize(14.5); doc.setTextColor(36, 39, 44); doc.text(asc(it.v), x + 12, P.y + 35);
+        if (it.s) { doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(106, 111, 120); doc.text(asc(it.s), x + 12, P.y + 46, { maxWidth: w - 16 }); } });
       P.y += h + 20; };
     P.table = (cols, rows, opts = {}) => { // cols: [{t, w, a:'l'|'r', bar?}]
       const rh = 15, x0 = M; const tw = W - 2 * M; const ws = cols.map((c) => c.w * tw);
-      const head = () => { doc.setFillColor(42, 157, 143); doc.rect(x0, P.y, tw, rh + 2, 'F'); doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(255, 255, 255);
+      const head = () => { doc.setFillColor(123, 45, 59); doc.rect(x0, P.y, tw, rh + 2, 'F'); doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(255, 255, 255);
         let x = x0; cols.forEach((c, i) => { doc.text(asc(c.t).toUpperCase(), c.a === 'r' ? x + ws[i] - 5 : x + 5, P.y + 11, { align: c.a === 'r' ? 'right' : 'left' }); x += ws[i]; }); P.y += rh + 2; };
       P.need(rh * 3); head();
       rows.forEach((r, ri) => { if (P.y + rh > P.H - 46) { doc.addPage(); P.y = 46; head(); }
         const tot = opts.totalRow && ri === rows.length - 1;
-        if (tot) { doc.setFillColor(226, 243, 240); doc.rect(x0, P.y, tw, rh, 'F'); } else if (ri % 2) { doc.setFillColor(246, 248, 251); doc.rect(x0, P.y, tw, rh, 'F'); }
-        doc.setFont('helvetica', tot ? 'bold' : 'normal'); doc.setFontSize(8.2); doc.setTextColor(26, 36, 54);
+        if (tot) { doc.setFillColor(244, 234, 236); doc.rect(x0, P.y, tw, rh, 'F'); } else if (ri % 2) { doc.setFillColor(248, 248, 246); doc.rect(x0, P.y, tw, rh, 'F'); }
+        doc.setFont('helvetica', tot ? 'bold' : 'normal'); doc.setFontSize(8.2); doc.setTextColor(36, 39, 44);
         let x = x0; cols.forEach((c, i) => { let v = asc(r[i]);
-          if (c.bar && !tot && typeof r[c.bar] === 'number') { doc.setFillColor(42, 157, 143); doc.rect(x + 4, P.y + 5, Math.max(1, (ws[i] - 44) * r[c.bar]), 5, 'F'); doc.text(v, x + ws[i] - 5, P.y + 10.5, { align: 'right' }); }
+          if (c.bar && !tot && typeof r[c.bar] === 'number') { doc.setFillColor(123, 45, 59); doc.rect(x + 4, P.y + 5, Math.max(1, (ws[i] - 44) * r[c.bar]), 5, 'F'); doc.text(v, x + ws[i] - 5, P.y + 10.5, { align: 'right' }); }
           else { const maxw = ws[i] - 10; while (doc.getTextWidth(v) > maxw && v.length > 3) v = v.slice(0, -2); if (v !== asc(r[i])) v = v.slice(0, -1) + '...';
             doc.text(v, c.a === 'r' ? x + ws[i] - 5 : x + 5, P.y + 10.5, { align: c.a === 'r' ? 'right' : 'left' }); }
           x += ws[i]; });
         P.y += rh; });
       P.y += 16; };
-    P.para = (t, color = [91, 104, 128], size = 8.5) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(size); doc.setTextColor(...color);
+    P.para = (t, color = [106, 111, 120], size = 8.5) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(size); doc.setTextColor(...color);
       const lines = doc.splitTextToSize(asc(t), W - 2 * M); P.need(lines.length * (size + 3) + 4); doc.text(lines, M, P.y); P.y += lines.length * (size + 3) + 6; };
-    P.finish = (name) => { const n = doc.getNumberOfPages(); for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(140, 150, 165);
+    P.finish = (name) => { const n = doc.getNumberOfPages(); for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(150, 154, 160);
       doc.text(`Page ${i} of ${n}`, W - M, H - 22, { align: 'right' }); doc.text('Sales Report Studio', M, H - 22); }
       return { name, bytes: new Uint8Array(doc.output('arraybuffer')) }; };
     return P;
   }
   // ---------- charts drawn off-screen for the PDF (fixed light palette so they print the same in any theme)
-  const PDFC = { teal: '#2a9d8f', navy: '#1f2a44', gold: '#e9c46a', coral: '#e76f51', slate: '#5b6b82', ink: '#1a2436', muted: '#6b7689', grid: '#e8ecf2' };
+  const PDFC = { teal: '#7b2d3b', navy: '#2a2d33', gold: '#b89b5e', coral: '#a8452f', slate: '#6e7a86', ink: '#24272c', muted: '#6a6f78', grid: '#ecedea' };
   function chartImg(cfg, w, h) {
     const cv = document.createElement('canvas'); cv.width = w * 2; cv.height = h * 2; cv.style.width = w + 'px'; cv.style.height = h + 'px';
     cfg.options = Object.assign({ responsive: false, animation: false, devicePixelRatio: 2 }, cfg.options || {});
@@ -1686,16 +1913,16 @@ table.tgt td { vertical-align: middle }
   function addPdfHelpers(P) {
     const { doc, W, M } = P;
     P.story = (text) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(10.2); const lines = doc.splitTextToSize(asc(text), W - 2 * M - 34);
-      const h = lines.length * 14 + 30; P.need(h + 10); doc.setFillColor(238, 247, 245); doc.roundedRect(M, P.y, W - 2 * M, h, 6, 6, 'F'); doc.setFillColor(42, 157, 143); doc.rect(M, P.y, 4, h, 'F');
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(42, 157, 143); doc.text('IN SHORT', M + 17, P.y + 16);
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(10.2); doc.setTextColor(26, 36, 54); doc.text(lines, M + 17, P.y + 31); P.y += h + 16; };
-    P.headline = (text) => { if (!text) return; doc.setFont('helvetica', 'bold'); doc.setFontSize(9.3); doc.setTextColor(42, 111, 102);
+      const h = lines.length * 14 + 30; P.need(h + 10); doc.setFillColor(248, 243, 244); doc.roundedRect(M, P.y, W - 2 * M, h, 6, 6, 'F'); doc.setFillColor(123, 45, 59); doc.rect(M, P.y, 4, h, 'F');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(123, 45, 59); doc.text('IN SHORT', M + 17, P.y + 16);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10.2); doc.setTextColor(36, 39, 44); doc.text(lines, M + 17, P.y + 31); P.y += h + 16; };
+    P.headline = (text) => { if (!text) return; doc.setFont('helvetica', 'bold'); doc.setFontSize(9.3); doc.setTextColor(102, 36, 50);
       const lines = doc.splitTextToSize(asc(text), W - 2 * M); P.need(lines.length * 12 + 6); doc.text(lines, M, P.y); P.y += lines.length * 12 + 6; };
     P.image = (url, w, h, x = M) => { P.need(h + 8); doc.addImage(url, 'JPEG', x, P.y, w, h); P.y += h + 12; };
     P.bullets = (items) => { for (const it of items) { doc.setFont('helvetica', 'normal'); doc.setFontSize(9); const lines = doc.splitTextToSize(asc(it.text), W - 2 * M - 70); P.need(lines.length * 12 + 4);
       const col = it.level === 'up' ? [31, 138, 91] : it.level === 'down' ? [196, 69, 47] : [138, 90, 11];
       doc.setTextColor(...col); doc.setFont('helvetica', 'bold'); doc.text(asc(it.level === 'up' ? '+' : it.level === 'down' ? '-' : '!'), M + 2, P.y);
-      doc.setFontSize(7.5); doc.text(asc((it.area || '').toUpperCase()), M + 14, P.y); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(26, 36, 54); doc.text(lines, M + 66, P.y); P.y += lines.length * 12 + 4; } P.y += 6; };
+      doc.setFontSize(7.5); doc.text(asc((it.area || '').toUpperCase()), M + 14, P.y); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(36, 39, 44); doc.text(lines, M + 66, P.y); P.y += lines.length * 12 + 4; } P.y += 6; };
     return P;
   }
   // ctx: { title, sub, rows, files, base, baseLabel, story, flags, mods, fileName, cmpHist }
@@ -1767,7 +1994,7 @@ table.tgt td { vertical-align: middle }
     P.h2('Data checks');
     const fl = ctx.flags || [];
     if (!fl.length) P.para('Every export ties to its register totals, with no duplicates, overlaps or cost problems found.', [31, 138, 91]);
-    else fl.slice(0, 8).forEach((f) => P.para(`${{ error: 'FIX FIRST', warning: 'CHECK', info: 'FYI' }[f.level]}  ${f.area}: ${f.text}`, f.level === 'error' ? [196, 69, 47] : [91, 104, 128]));
+    else fl.slice(0, 8).forEach((f) => P.para(`${{ error: 'FIX FIRST', warning: 'CHECK', info: 'FYI' }[f.level]}  ${f.area}: ${f.text}`, f.level === 'error' ? [196, 69, 47] : [106, 111, 120]));
     return P.finish(ctx.fileName);
   }
   function pdfLive() {
@@ -1892,7 +2119,7 @@ table.tgt td { vertical-align: middle }
         .concat([['Day total'].concat(days.map((f) => money0(f.total))).concat(['+/-' + pct(R.accuracy.mape)])]), { totalRow: true });
     P.h2(`Prep list for ${dLabel(R.prep.date)}`);
     for (const l of locs) { const its = (R.prep.items[l] || []).slice(0, 8); if (!its.length) continue;
-      P.need(30 + its.length * 15); P.doc.setFont('helvetica', 'bold'); P.doc.setFontSize(9.5); P.doc.setTextColor(31, 42, 68); P.doc.text(asc(l), P.M, P.y); P.y += 8;
+      P.need(30 + its.length * 15); P.doc.setFont('helvetica', 'bold'); P.doc.setFontSize(9.5); P.doc.setTextColor(42, 45, 51); P.doc.text(asc(l), P.M, P.y); P.y += 8;
       P.table([{ t: 'Item', w: .5 }, { t: 'Item #', w: .18 }, { t: 'Expected units', w: .16, a: 'r' }, { t: 'Expected sales', w: .16, a: 'r' }], its.map((it) => [it.item, it.no || '-', num(Math.ceil(it.units)), money0(it.sales)])); }
     P.h2('About this forecast');
     P.para(`Method: ${R.method_name}, chosen because it had the lowest error when each past day was predicted from the days before it (typical error +/-${pct(R.accuracy.mape)} over ${R.accuracy.tested_days} days). The range covers 8 in 10 of those past days.`);
