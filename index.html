@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1f2a44">
+<meta name="theme-color" content="#1b1317">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,30 +12,38 @@
 </head><body>
 <title>Sales Report Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
 /* Layout: light sidebar with four views (Live report, Forecast, Excel reports, History); each view is a page head,
    a sticky filter bar where needed, then cards on a cool grey ground. Collapses to a top bar on phones. */
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 600; font-display: swap; src: url(lib/fonts/bricolage-grotesque-latin-600-normal.woff2) format('woff2') }
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 700; font-display: swap; src: url(lib/fonts/bricolage-grotesque-latin-700-normal.woff2) format('woff2') }
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 800; font-display: swap; src: url(lib/fonts/bricolage-grotesque-latin-800-normal.woff2) format('woff2') }
+@font-face { font-family: 'Geist'; font-weight: 400; font-display: swap; src: url(lib/fonts/geist-sans-latin-400-normal.woff2) format('woff2') }
+@font-face { font-family: 'Geist'; font-weight: 500; font-display: swap; src: url(lib/fonts/geist-sans-latin-500-normal.woff2) format('woff2') }
+@font-face { font-family: 'Geist'; font-weight: 600; font-display: swap; src: url(lib/fonts/geist-sans-latin-600-normal.woff2) format('woff2') }
 :root {
-  --bg: #f3f4f2; --panel: #ffffff; --panel-2: #f8f8f6; --ink: #24272c; --muted: #6a6f78; --line: #e2e3df; --line-2: #ecedea;
-  --navy: #2a2d33; --navy-2: #5e6b78; --teal: #7b2d3b; --teal-2: #662432; --teal-soft: #f4eaec; --gold: #b89b5e; --gold-soft: #f6efe0;
-  --coral: #a8452f; --slate: #6e7a86; --up: #3c6e57; --down: #a8452f; --warn-bg: #f7f0df; --warn-ink: #7d5c17; --err-bg: #f8ebe7;
-  --band-ink: #24272c; --band-sub: #6a6f78; --shadow: 0 1px 2px rgba(36, 39, 44, .04); --on-accent: #ffffff;
-  --f-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-head: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --f-num: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg: #f4f4f6; --panel: #ffffff; --panel-2: #f6f6f8; --ink: #15171c; --muted: #646a74; --line: #e3e3e8; --line-2: #ededf1;
+  --navy: #1b1317; --navy-2: #3e4c5e; --teal: #8c1d2f; --teal-2: #721626; --teal-soft: #f8e9ec; --gold: #c4a362; --gold-soft: #faf3e2;
+  --coral: #c2502f; --slate: #3e4c5e; --up: #237a55; --down: #c13f2b; --warn-bg: #fbf2df; --warn-ink: #7a5a12; --err-bg: #fbecea;
+  --band-ink: #f4eef0; --band-sub: #a99ca2; --shadow: none; --on-accent: #ffffff;
+  --side: #1b1317; --side-2: #261b20; --side-ink: #f4eef0; --side-sub: #a99ca2;
+  --f-body: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-head: "Bricolage Grotesque", "Geist", "Segoe UI", system-ui, sans-serif;
+  --f-num: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .75, .2, 1);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #17191c; --panel: #1f2226; --panel-2: #24282c; --ink: #e8e9e6; --muted: #a2a7ad; --line: #33373c; --line-2: #2a2e33;
-  --navy: #101214; --navy-2: #8c99a6; --teal: #d78c99; --teal-2: #e3a3ae; --teal-soft: #3a252a; --gold: #cdb57f; --gold-soft: #332c1d;
-  --coral: #e08e76; --slate: #96a2ad; --up: #7fb89a; --down: #e08e76; --warn-bg: #30291a; --warn-ink: #e3c47e; --err-bg: #36231f;
-  --band-ink: #e8e9e6; --band-sub: #a2a7ad; --shadow: none; --on-accent: #1d1f22; color-scheme: dark } }
+  --bg: #121014; --panel: #1b181d; --panel-2: #221e24; --ink: #efeaec; --muted: #a39aa0; --line: #322c33; --line-2: #2a252b;
+  --navy: #0d0a0c; --navy-2: #93a3b6; --teal: #e0828f; --teal-2: #eb9aa5; --teal-soft: #3a1f25; --gold: #d8bd84; --gold-soft: #33291a;
+  --coral: #e68d70; --slate: #9aa9ba; --up: #6fc39a; --down: #ef8b74; --warn-bg: #30281a; --warn-ink: #e6c47c; --err-bg: #3a221f;
+  --band-ink: #f4eef0; --band-sub: #a99ca2; --shadow: none; --on-accent: #1a1214;
+  --side: #0d0a0c; --side-2: #1b1418; --side-ink: #f4eef0; --side-sub: #9d9095; color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #17191c; --panel: #1f2226; --panel-2: #24282c; --ink: #e8e9e6; --muted: #a2a7ad; --line: #33373c; --line-2: #2a2e33;
-  --navy: #101214; --navy-2: #8c99a6; --teal: #d78c99; --teal-2: #e3a3ae; --teal-soft: #3a252a; --gold: #cdb57f; --gold-soft: #332c1d;
-  --coral: #e08e76; --slate: #96a2ad; --up: #7fb89a; --down: #e08e76; --warn-bg: #30291a; --warn-ink: #e3c47e; --err-bg: #36231f;
-  --band-ink: #e8e9e6; --band-sub: #a2a7ad; --shadow: none; --on-accent: #1d1f22; color-scheme: dark }
+  --bg: #121014; --panel: #1b181d; --panel-2: #221e24; --ink: #efeaec; --muted: #a39aa0; --line: #322c33; --line-2: #2a252b;
+  --navy: #0d0a0c; --navy-2: #93a3b6; --teal: #e0828f; --teal-2: #eb9aa5; --teal-soft: #3a1f25; --gold: #d8bd84; --gold-soft: #33291a;
+  --coral: #e68d70; --slate: #9aa9ba; --up: #6fc39a; --down: #ef8b74; --warn-bg: #30281a; --warn-ink: #e6c47c; --err-bg: #3a221f;
+  --band-ink: #f4eef0; --band-sub: #a99ca2; --shadow: none; --on-accent: #1a1214;
+  --side: #0d0a0c; --side-2: #1b1418; --side-ink: #f4eef0; --side-sub: #9d9095; color-scheme: dark }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 html, body { height: 100% }
@@ -485,6 +493,110 @@ table.data tbody tr:hover td { background: var(--panel-2) }
 .view { animation: viewin .18s ease-out }
 @keyframes viewin { from { opacity: 0; transform: translateY(4px) } }
 @media (prefers-reduced-motion: reduce) { .view { animation: none } }
+
+/* ================================================================ ticket skin: dark register sidebar, receipt details, purposeful motion */
+body { font-size: 14.5px; letter-spacing: -0.003em }
+h1, h2, h3 { font-family: var(--f-head); font-weight: 700; letter-spacing: -0.022em }
+.pagehead h1 { font-size: 2.15rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05 }
+.pagehead p { font-size: .94rem }
+.card2 > .hd h2, .tray h2, .results h2, .hero aside h3, details.fold > summary { font-family: var(--f-head); font-weight: 700; font-size: 1.02rem; letter-spacing: -0.015em }
+.num, .kpi b, .bignum, .fig b, .mgtotal { font-family: var(--f-num); font-variant-numeric: tabular-nums lining-nums }
+table.data td, .mini td { font-family: var(--f-body); font-variant-numeric: tabular-nums }
+
+/* sidebar: the register */
+.side-nav { background: var(--side); border-right: 0; color: var(--side-ink) }
+.brand b { font-family: var(--f-head); font-weight: 800; font-size: 1.12rem; letter-spacing: -0.03em; color: var(--side-ink) }
+.brand small { color: var(--side-sub) }
+.nav { position: relative }
+.nav button { color: var(--side-sub); position: relative; z-index: 1; border-radius: 9px; transition: color .2s var(--ease) }
+.nav button:hover { background: transparent; color: var(--side-ink) }
+.nav button[aria-current="page"] { background: transparent; color: #fff; box-shadow: none; font-weight: 600 }
+.nav button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px }
+.navind { position: absolute; left: 0; right: 0; height: 40px; top: 0; border-radius: 9px; background: var(--side-2); box-shadow: inset 3px 0 0 #c94a5e; transition: transform .38s var(--ease), height .38s var(--ease), opacity .2s; z-index: 0; pointer-events: none; opacity: 0 }
+.nav .count { background: rgba(255,255,255,.09); color: var(--side-sub) }
+.nav .sep { background: rgba(255,255,255,.08) }
+.engine { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.1); color: var(--side-sub) }
+.engine.ready .dot { background: #5fd39b; box-shadow: 0 0 0 0 rgba(95,211,155,.5); animation: live 2.4s ease-out infinite }
+@keyframes live { 0% { box-shadow: 0 0 0 0 rgba(95,211,155,.45) } 70%, 100% { box-shadow: 0 0 0 7px rgba(95,211,155,0) } }
+.privacy { color: var(--side-sub) }
+@media (max-width: 900px) { .navind { display: none } .nav button[aria-current="page"] { background: var(--side-2); box-shadow: inset 0 -2px 0 #c94a5e } }
+
+/* surfaces */
+.content { background: var(--bg) }
+.card2, .tray, .card, .steps li { border-radius: 16px; border-color: var(--line); box-shadow: none }
+.kpi { border-radius: 14px }
+.filterbar { border-radius: 14px; background: color-mix(in srgb, var(--panel) 86%, transparent); box-shadow: 0 1px 0 var(--line-2), 0 8px 24px -18px rgba(20,16,20,.25) }
+.chip, .seg { border-radius: 10px }
+.btn, button.primary, button.ghost { border-radius: 10px; transition: background .18s var(--ease), border-color .18s var(--ease), color .18s, transform .12s var(--ease), box-shadow .18s }
+.btn.primary, button.primary { box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 1px 2px rgba(80,10,25,.25) }
+.btn.primary:hover:not(:disabled), button.primary:hover:not(:disabled) { box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 6px 16px -6px rgba(140,29,47,.55) }
+.btn:active:not(:disabled), button.primary:active:not(:disabled), button.ghost:active { transform: translateY(1px) scale(.985) }
+.btn.ghost:hover:not(:disabled) { border-color: var(--ink); color: var(--ink) }
+
+/* the ticket: KPIs as one receipt strip with perforations */
+#lvKpis, #rsKpis, #fcKpis { gap: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; position: relative }
+#lvKpis .kpi, #rsKpis .kpi, #fcKpis .kpi { border: 0; border-radius: 0; background: transparent; padding: 18px 22px 16px; overflow: visible }
+#lvKpis .kpi + .kpi, #rsKpis .kpi + .kpi, #fcKpis .kpi + .kpi { border-left: 2px dotted var(--line) }
+#lvKpis .kpi + .kpi::before, #lvKpis .kpi + .kpi::after, #rsKpis .kpi + .kpi::before, #rsKpis .kpi + .kpi::after, #fcKpis .kpi + .kpi::before, #fcKpis .kpi + .kpi::after {
+  content: ""; display: block; position: absolute; left: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); inset-inline-start: -10px }
+#lvKpis .kpi + .kpi::before, #rsKpis .kpi + .kpi::before, #fcKpis .kpi + .kpi::before { top: -10px; clip-path: inset(50% 0 0 0) }
+#lvKpis .kpi + .kpi::after, #rsKpis .kpi + .kpi::after, #fcKpis .kpi + .kpi::after { bottom: -10px; top: auto; clip-path: inset(0 0 50% 0) }
+#rsKpis .kpi + .kpi::before, #rsKpis .kpi + .kpi::after { background: var(--panel) }
+.kpi span { font-size: .8rem; font-weight: 500; color: var(--muted) }
+.kpi b { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.03em; margin-top: 4px; line-height: 1.05 }
+.kpi:first-child b { color: var(--teal) }
+.kpi em { font-size: .78rem; margin-top: 4px }
+@media (max-width: 700px) { #lvKpis .kpi + .kpi::before, #lvKpis .kpi + .kpi::after, #rsKpis .kpi + .kpi::before, #rsKpis .kpi + .kpi::after, #fcKpis .kpi + .kpi::before, #fcKpis .kpi + .kpi::after { display: none } #lvKpis .kpi + .kpi, #rsKpis .kpi + .kpi, #fcKpis .kpi + .kpi { border-left: 0; border-top: 2px dotted var(--line) } }
+
+/* story: the answer first, figures picked out */
+.storycard { border-radius: 18px }
+.story-main { padding: 20px 24px }
+.story-main p { font-family: var(--f-body); font-size: 1.06rem; line-height: 1.65; color: var(--ink) }
+.story-main p b { font-family: var(--f-head); font-weight: 700; color: var(--teal); background: linear-gradient(transparent 62%, var(--teal-soft) 62%); padding: 0 2px }
+.story-side { background: var(--panel-2) }
+
+/* empty state: the register printer */
+.hero { border-radius: 20px }
+.hero .dropbig { border: 1.5px dashed var(--line); border-radius: 16px; gap: 12px; background: radial-gradient(120% 90% at 50% 0%, var(--panel-2), var(--panel) 70%) }
+.hero .dropbig h2 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em }
+.hero .dropbig:hover, .hero .dropbig.over { border-color: var(--teal); background: var(--teal-soft) }
+.dropbig svg.printer { width: 190px; height: 170px; overflow: visible; stroke: none; fill: none; stroke-width: 0; margin-bottom: 4px }
+.hero .dropbig { min-height: 380px }
+.printer .paper { transform: translateY(-92px); animation: print 1.5s .25s var(--ease) forwards }
+.printer.again .paper { animation: print 1.2s var(--ease) forwards }
+.printer .led { animation: blink 1.5s .25s steps(2, jump-none) 3 }
+@keyframes print { from { transform: translateY(-92px) } to { transform: translateY(0) } }
+@keyframes blink { 50% { opacity: .25 } }
+.knows svg { stroke: var(--teal) }
+
+/* tables and rows */
+table.data th { font-family: var(--f-body); font-weight: 600 }
+table.data tbody tr { transition: background .15s }
+table.data tbody tr:hover td { background: var(--panel-2) }
+table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
+
+/* drawer, toast, busy */
+.drawer { animation: drawin .38s var(--ease) }
+.scrim { animation: fadein .25s ease-out; backdrop-filter: blur(2px) }
+.toast { border-radius: 12px; animation: toastin .32s var(--ease) }
+@keyframes drawin { from { transform: translateX(40px); opacity: 0 } }
+@keyframes fadein { from { opacity: 0 } }
+@keyframes toastin { from { transform: translate(-50%, 12px); opacity: 0 } }
+
+/* one orchestrated entrance when a report opens */
+.view { animation: viewin .34s var(--ease) }
+@keyframes viewin { from { opacity: 0; transform: translateY(6px) } }
+#lvLoaded > .view > * { animation: rise .55s var(--ease) both }
+#lvLoaded > .view > :nth-child(2) { animation-delay: .04s } #lvLoaded > .view > :nth-child(3) { animation-delay: .08s }
+#lvLoaded > .view > :nth-child(4) { animation-delay: .12s } #lvLoaded > .view > :nth-child(5) { animation-delay: .17s }
+#lvLoaded > .view > :nth-child(6) { animation-delay: .22s } #lvLoaded > .view > :nth-child(n+7) { animation-delay: .27s }
+@keyframes rise { from { opacity: 0; transform: translateY(12px) } }
+.mgrow { transition: opacity .2s, background .15s, transform .2s var(--ease) }
+.mgrow:hover { transform: translateX(2px) }
+@media (prefers-reduced-motion: reduce) {
+  .view, #lvLoaded > .view > *, .drawer, .scrim, .toast, .printer .paper, .printer .led { animation: none !important }
+  .printer .paper { transform: none } .navind { transition: none }
+}
 </style>
 
 <div class="shell">
@@ -494,6 +606,7 @@ table.data tbody tr:hover td { background: var(--panel-2) }
       <div><b>Sales Report Studio</b><small>UMass Dining</small></div>
     </div>
     <div class="nav" role="tablist" aria-label="Views">
+      <span class="navind" id="navInd" aria-hidden="true"></span>
       <button type="button" data-view="live" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Live report</button>
       <button type="button" data-view="merge"><svg viewBox="0 0 24 24"><path d="M6 3v6a6 6 0 0 0 6 6h0a6 6 0 0 1 6 6v0"/><path d="M18 3v6a6 6 0 0 1-6 6"/><path d="M3 6l3-3 3 3M15 6l3-3 3 3"/></svg>Merge reports<span class="count" id="navMerge" hidden>0</span></button>
       <button type="button" data-view="reports"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg>Shift reports</button>
@@ -524,7 +637,21 @@ table.data tbody tr:hover td { background: var(--panel-2) }
       <div class="card2 hero" id="lvEmpty">
         <label class="dropbig" id="lvDrop" for="lvIn">
           <input class="sr-file" type="file" id="lvIn" accept=".xls,.xlsx,.csv,.pdf" multiple>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 31V9M15 18l9-9 9 9"/><path d="M8 30v8a2 2 0 002 2h28a2 2 0 002-2v-8"/></svg>
+          <svg class="printer" id="lvPrinter" viewBox="0 0 168 150" aria-hidden="true">
+            <defs><clipPath id="slotclip"><rect x="20" y="40" width="128" height="110"/></clipPath></defs>
+            <g clip-path="url(#slotclip)"><g class="paper">
+              <path d="M40 38h88v92l-7.33 6-7.33-6-7.34 6-7.33-6-7.33 6-7.34-6-7.33 6-7.33-6-7.34 6-7.33-6-7.33 6-7.34-6z" fill="var(--panel)" stroke="var(--line)" stroke-width="1.2"/>
+              <rect x="52" y="52" width="38" height="5" rx="2.5" fill="var(--line)"/><rect x="104" y="52" width="14" height="5" rx="2.5" fill="var(--line)"/>
+              <rect x="52" y="65" width="46" height="5" rx="2.5" fill="var(--line)"/><rect x="104" y="65" width="14" height="5" rx="2.5" fill="var(--line)"/>
+              <rect x="52" y="78" width="30" height="5" rx="2.5" fill="var(--line)"/><rect x="104" y="78" width="14" height="5" rx="2.5" fill="var(--line)"/>
+              <path d="M52 94h66" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 3"/>
+              <rect x="52" y="104" width="26" height="7" rx="3.5" fill="var(--teal)"/><rect x="96" y="104" width="22" height="7" rx="3.5" fill="var(--teal)"/>
+            </g></g>
+            <rect x="12" y="12" width="144" height="34" rx="11" fill="var(--side, #1b1317)"/>
+            <rect x="30" y="37" width="108" height="5" rx="2.5" fill="#000" opacity=".55"/>
+            <circle class="led" cx="140" cy="24" r="3.2" fill="#5fd39b"/>
+            <rect x="26" y="21" width="42" height="5" rx="2.5" fill="#fff" opacity=".18"/>
+          </svg>
           <h2>Drop your exports here</h2>
           <p>Any number of files at once. Each one is checked against its register totals before anything is shown.</p>
           <span class="btn primary">Choose files</span>
@@ -785,7 +912,7 @@ table.data tbody tr:hover td { background: var(--panel-2) }
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="busy" id="busy" hidden><div><span class="spin"></span><span id="busyTxt">Working…</span></div></div>
 
-<script>window.__PAGE_VER = '2026.12.02-b0140d';</script>
+<script>window.__PAGE_VER = '2026.12.02-3c0091';</script>
 <script src="lib/chart.umd.js"></script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="py/pyodide.js"></script>
@@ -1000,6 +1127,7 @@ table.data tbody tr:hover td { background: var(--panel-2) }
     const k = (lab, val, sub) => `<div class="kpi"><span>${lab}</span><b>${val}</b><em>${sub || ''}</em></div>`;
     $('rsKpis').innerHTML = k('Items found', num(r.items), r.count + ' line' + (r.count === 1 ? '' : 's')) + k('Sales', money(r.sales), (r.share * 100).toFixed(1) + '% of all sales')
       + k('Units', num(r.units), '') + k('Avg price', money(r.avg), 'sales ÷ units');
+    if (window.__countUp) window.__countUp($('rsKpis'));
     if (!r.count) { $('rsTable').innerHTML = '<tbody><tr><td>Nothing matches “' + esc(q) + '”. Check the spelling or try fewer letters.</td></tr></tbody>'; $('rsLoc').innerHTML = ''; $('rsRep').innerHTML = ''; $('rsMore').textContent = ''; return; }
     const multi = r.reports > 1;
     $('rsTable').innerHTML = '<thead><tr><th>Item</th><th>Location</th><th>Category</th>' + (multi ? '<th>Report</th>' : '<th></th>') + '<th>Units</th><th>Sales</th><th>Avg price</th></tr></thead><tbody>'
@@ -1149,6 +1277,33 @@ table.data tbody tr:hover td { background: var(--panel-2) }
   async function refreshHistory() { HIST = await Store.all(); const days = new Set(HIST.map((r) => r.date)).size; $('navHist').textContent = days; return HIST; }
 
   // ---------------------------------------------------------------- navigation
+
+  // ---------------------------------------------------------------- motion helpers
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const KV = new Map();
+  // numbers glide from what was shown before to the new value, so a filter change reads as a change
+  function countUp(root) {
+    if (!root) return;
+    root.querySelectorAll('.kpi').forEach((k) => {
+      const b = k.querySelector('b'), lab = (root.id || '') + '|' + (k.querySelector('span')?.textContent || '');
+      if (!b) return; const t = b.textContent.trim();
+      const m = t.match(/^([^\d−-]*)([−-]?)([\d,]+(?:\.\d+)?)(.*)$/); if (!m) { KV.delete(lab); return; }
+      const to = parseFloat(m[3].replace(/,/g, '')) * (m[2] ? -1 : 1), dec = (m[3].split('.')[1] || '').length;
+      const from = KV.has(lab) ? KV.get(lab) : 0; KV.set(lab, to);
+      if (REDUCED || from === to) return;
+      const fmt = (v) => m[1] + (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[4];
+      const t0 = performance.now(), dur = 700;
+      const step = (now) => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); b.textContent = p < 1 ? fmt(from + (to - from) * e) : t; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+  window.__countUp = countUp;
+  function placeNavInd() {
+    const ind = $('navInd'), b = document.querySelector('.nav button[aria-current="page"]');
+    if (!ind || !b) return; ind.style.transform = `translateY(${b.offsetTop}px)`; ind.style.height = b.offsetHeight + 'px'; ind.style.opacity = '1';
+  }
+  window.addEventListener('resize', placeNavInd);
+  function reprint() { const pr = $('lvPrinter'); if (!pr || REDUCED) return; pr.classList.remove('again'); void pr.getBoundingClientRect(); pr.classList.add('again'); }
   function show(view) {
     for (const b of document.querySelectorAll('[data-view]')) b.toggleAttribute('aria-current', b.dataset.view === view), b.dataset.view === view && b.setAttribute('aria-current', 'page');
     for (const v of VIEWS) $('view-' + v).hidden = v !== view;
@@ -1159,6 +1314,7 @@ table.data tbody tr:hover td { background: var(--panel-2) }
     if (view === 'automation') Auto.render();
     if (view === 'merge') renderMerge();
     if (view === 'live') setTimeout(() => charts.forEach((c) => c.resize()), 0);
+    placeNavInd();
   }
   for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => show(b.dataset.view);
   window.addEventListener('hashchange', () => { const h = location.hash.slice(1); show(VIEWS.includes(h) ? h : 'live'); });
@@ -1172,6 +1328,7 @@ table.data tbody tr:hover td { background: var(--panel-2) }
   $('lvRemember').onchange = (e) => LS.set('srs_remember', e.target.checked);
 
   async function addFiles(list) {
+    reprint();
     const ok = [...list].filter((f) => /\.(xlsx|xls|csv|pdf)$/i.test(f.name));
     if (ok.length < [...list].length) toast('Only .xls, .xlsx, .csv and .pdf files can be used.');
     for (const f of ok) {
@@ -1458,7 +1615,7 @@ table.data tbody tr:hover td { background: var(--panel-2) }
     const xt = { color: ink, font: { size: 11 }, maxRotation: 0, autoSkip: true }; if (horiz) xt.callback = (v) => short(v);
     const yt = { color: horiz ? css('--ink') : ink, font: { size: 11 } };
     yt.callback = horiz ? function (v) { const s = this.getLabelForValue(v); return s.length > 24 ? s.slice(0, 23) + '…' : s; } : (v) => short(v);
-    return { responsive: true, maintainAspectRatio: false, animation: { duration: 350 }, indexAxis: horiz ? 'y' : 'x',
+    return { responsive: true, maintainAspectRatio: false, animation: REDUCED ? false : { duration: 750, easing: 'easeOutQuart', delay: (c) => (c.type === 'data' && c.mode === 'default' ? c.dataIndex * 28 : 0) }, indexAxis: horiz ? 'y' : 'x',
       layout: { padding: { right: horiz ? 70 : 8, top: horiz ? 0 : 18 } },
       plugins: { legend: { display: false }, valueLabels: { fmt }, tooltip: { callbacks: { label: (c) => ' ' + (c.dataset.label ? c.dataset.label + ': ' : '') + fmt(c.parsed[horiz ? 'x' : 'y']) } } },
       scales: { x: { grid: { color: horiz ? grid : 'transparent' }, ticks: xt, border: { display: false } },
@@ -1495,7 +1652,7 @@ table.data tbody tr:hover td { background: var(--panel-2) }
     else cards.push(k('Cost & margin', 'Add a cost list or a “with Cost” export', '', 'cost off'));
     const tg = targetFor(rows);
     if (tg) cards.push(k('vs target', pct(t.sales / tg), `${t.sales >= tg ? 'ahead by ' : 'short by '}${money0(Math.abs(t.sales - tg))} of ${money0(tg)}`, 'cost', t.sales >= tg ? 'up' : 'down'));
-    $('lvKpis').replaceChildren(...cards);
+    $('lvKpis').replaceChildren(...cards); countUp($('lvKpis'));
     // search card
     $('lvSearchCard').hidden = !S.q;
     if (S.q) { const n = new Set(rows.map((r) => r[5])).size;
@@ -1584,7 +1741,7 @@ table.data tbody tr:hover td { background: var(--panel-2) }
     const pal = [teal, navy, gold, coral, slate, css('--teal-2'), '#8e7cc3', '#b8c2cf'];
     $('chMixT').textContent = 'Category mix'; $('chMixS').textContent = `share of ${am === 'units' ? 'units' : am === 'addon' ? 'add-on sales' : am === 'cost' ? 'cost' : 'sales'}`;
     chart('chMix', { type: 'doughnut', data: { labels: head.map((g) => g.key).concat(rest > 0 ? ['All other'] : []), datasets: [{ data: head.map((g) => g[am]).concat(rest > 0 ? [rest] : []), backgroundColor: pal, borderColor: css('--panel'), borderWidth: 2 }] },
-      options: { responsive: true, maintainAspectRatio: false, cutout: '58%', animation: { duration: 350 },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '62%', animation: REDUCED ? false : { duration: 800, easing: 'easeOutQuart', animateRotate: true },
         plugins: { legend: { position: 'right', labels: { color: css('--ink'), boxWidth: 12, font: { size: 11 }, generateLabels: (c) => { const tot = c.data.datasets[0].data.reduce((a, b) => a + b, 0);
           return c.data.labels.map((l, i) => ({ text: `${l.length > 22 ? l.slice(0, 21) + '…' : l}  ${pct(c.data.datasets[0].data[i] / tot)}`, fillStyle: pal[i], strokeStyle: pal[i], index: i, fontColor: css('--ink') })); } } },
           tooltip: { callbacks: { label: (c) => ` ${c.label}: ${am === 'units' ? num(c.parsed) : money(c.parsed)}` } } } } });
@@ -2090,6 +2247,7 @@ table.data tbody tr:hover td { background: var(--panel-2) }
           const mtd = recs.filter((r) => r.shift !== 'Full Day' || !hasShift.has(r.date + r.loc)).reduce((a, r) => a + r.sales, 0);
           const rest = R.forecast.filter((f) => f.date.startsWith(ym)).reduce((a, f) => a + f.total, 0);
           $('fcKpis').append(k('Month vs target', pct((mtd + rest) / tgt), `${money0(mtd)} so far + ${money0(rest)} forecast, of ${money0(tgt)}`, 'cost')); } } }
+    countUp($('fcKpis'));
     const hist = R.history.slice(-25); const labels = hist.map((h) => dLabel(h.date)).concat(R.forecast.map((f) => dLabel(f.date)));
     const n = hist.length; const pad = (arr, before) => Array(before).fill(null).concat(arr);
     const teal = css('--teal'), gold = css('--gold');
