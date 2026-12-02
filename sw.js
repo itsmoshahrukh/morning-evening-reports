@@ -1,5 +1,5 @@
-// Offline cache for the installed app. A new version is picked up automatically on the next visit.
-const CACHE = 'reports-e7719cd59288';
+// Offline cache for the installed app. The page and the report engine always come from the network when online, so updates apply at once.
+const CACHE = 'reports-86f616b124b2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'py/pyodide.js', 'py/pyodide.asm.js', 'py/pyodide.asm.wasm', 'py/pyodide-lock.json', 'py/python_stdlib.b64.txt', 'lib/et_xmlfile.b64.txt', 'lib/openpyxl.b64.txt', 'lib/xlrd.b64.txt', 'lib/app.b64.txt', 'lib/chart.umd.js', 'lib/jspdf.umd.min.js', 'lib/pdfminer.b64.txt', 'lib/charset_normalizer.b64.txt'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -12,8 +12,14 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   // the page itself: try the network first so updates show up, fall back to the saved copy when offline
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then((r) => { const copy = r.clone(); caches.open(CACHE).then((c) => c.put('index.html', copy)); return r; })
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then((r) => { const copy = r.clone(); caches.open(CACHE).then((c) => c.put('index.html', copy)); return r; })
       .catch(() => caches.match('index.html')));
+    return;
+  }
+  // the report engine changes with every update: always ask the network first, so a new version is used at once
+  if (new URL(req.url).pathname.endsWith('/lib/app.b64.txt')) {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then((r) => { const copy = r.clone(); caches.open(CACHE).then((c) => c.put('lib/app.b64.txt', copy)); return r; })
+      .catch(() => caches.match('lib/app.b64.txt')));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));

@@ -412,6 +412,10 @@ table.tgt td { vertical-align: middle }
 .mgrow .x2 { color: var(--warn-ink); font-size: .76rem }
 @media (max-width: 560px) { .mgrow { grid-template-columns: 22px 54px minmax(0, 1fr) 84px } .mgrow .bar { display: none } }
 
+.blocked { background: var(--err-bg); border: 1px solid color-mix(in srgb, var(--down) 35%, transparent); border-radius: 12px; padding: 14px 18px; color: var(--ink) }
+.blocked b { color: var(--down); font-size: 1rem }
+.blocked p { margin: 4px 0 6px; font-size: .88rem; color: var(--soft, var(--ink)) }
+.blocked ul { margin: 0; padding-left: 18px; font-size: .84rem; display: grid; gap: 3px }
 /* ================================================================ refined skin */
 body { font-size: 15px; -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 0 }
 h1, h2, h3 { font-weight: 600; letter-spacing: 0 }
@@ -540,6 +544,7 @@ table.data tbody tr:hover td { background: var(--panel-2) }
 
       <div id="lvLoaded" hidden>
         <div class="view" style="gap:14px">
+          <div class="blocked" id="lvBlock" role="alert" hidden><b id="lvBlockT"></b><p>Reports, PDFs and merges are blocked for these files until their item lines add up to the register totals. Re-export the file from Transact, or remove it with ×. If it keeps happening, send the file to the project owner.</p><ul id="lvBlockL"></ul></div>
           <div class="card2 filestrip" id="lvFiles"></div>
           <div class="filterbar">
             <div class="pop"><button class="chip" type="button" id="fbDaysBtn" aria-expanded="false" aria-controls="fbDays"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="fbDaysTxt">All days</span></button>
@@ -780,6 +785,7 @@ table.data tbody tr:hover td { background: var(--panel-2) }
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="busy" id="busy" hidden><div><span class="spin"></span><span id="busyTxt">Working…</span></div></div>
 
+<script>window.__PAGE_VER = '2026.12.02-b0140d';</script>
 <script src="lib/chart.umd.js"></script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="py/pyodide.js"></script>
@@ -818,7 +824,11 @@ table.data tbody tr:hover td { background: var(--panel-2) }
         return window.__pdfReady;
       };
       state.py = py;
-      setEngine('ready', 'Ready · works offline');
+      let ev = ''; try { ev = py.runPython('import version; version.VERSION'); } catch (e) {}
+      const pv = window.__PAGE_VER || '';
+      state.version = ev;
+      if (pv && ev && pv !== ev) setEngine('failed', 'An update is half loaded. Reload the page to finish it.');
+      else setEngine('ready', 'Ready · version ' + (ev || pv || 'unknown'));
       window.__engine = { py, save };
       document.dispatchEvent(new Event('engine-ready'));
       await describeAll();
@@ -1094,6 +1104,11 @@ table.data tbody tr:hover td { background: var(--panel-2) }
   async function busy(msg, fn) { $('busyTxt').textContent = msg; $('busy').hidden = false; await new Promise((r) => setTimeout(r, 30));
     try { return await fn(); } finally { $('busy').hidden = true; } }
   function py(code, vars = {}) { for (const [k, v] of Object.entries(vars)) E.py.globals.set(k, v); return E.py.runPython(code); }
+  // the reason a Python step stopped (SystemExit text), or the fallback
+  const why = (e, fallback) => { const m = String(e && e.message || '').match(/SystemExit: ([^\n]+)/); return m ? m[1] : fallback; };
+  // files that don't add up to their register totals: nothing is built from them
+  const badFiles = (ids) => (S.data ? S.data.files.filter((f) => (!ids || ids.has(f.id)) && !f.reconciled) : []);
+  function blockedMsg(bad) { const f = bad[0]; return `${f.label}${bad.length > 1 ? ` and ${bad.length - 1} more` : ''} doesn’t match the register` + (f.pos_subtotal != null ? ` (items ${money(f.sales)}, register ${money(f.pos_subtotal)})` : '') + '. Nothing was built.'; }
   async function saveFile(name, bytes, mime) {
     const note = el('span');
     await E.save(name, bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), note);
@@ -1252,6 +1267,12 @@ table.data tbody tr:hover td { background: var(--panel-2) }
     const nrc = new Set(fs.map((f) => f.rc)).size;
     $('lvSub').textContent = `${plural(fs.length, 'export')} · ${periodText(fs)} · ${plural(S.data.locations.length, 'location')}${nrc > 1 ? ' · ' + plural(nrc, 'revenue center') : ''}`;
     $('lvPeriod').hidden = fs.length < 2;
+    const bad = badFiles();
+    $('lvBlock').hidden = !bad.length;
+    if (bad.length) {
+      $('lvBlockT').textContent = bad.length === 1 ? `${bad[0].label} doesn’t match the register` : `${bad.length} files don’t match the register`;
+      $('lvBlockL').replaceChildren(...bad.map((f) => { const li = el('li'); li.append(el('b', '', f.name + ': '), document.createTextNode(`items add up to ${money(f.sales)}` + (f.pos_subtotal != null ? `, the register says ${money(f.pos_subtotal)}` : '') + '. ' + (f.errors || []).slice(0, 2).join('; '))); return li; }));
+    }
     renderStrip(); renderFilters(); renderView(); renderFlags(); renderMap(); renderColPick();
   }
   function renderStrip() {
@@ -1636,7 +1657,7 @@ table.data tbody tr:hover td { background: var(--panel-2) }
 
   async function convertFile(fid) {
     try { const r = await busy('Converting to Excel…', async () => JSON.parse(py('explore.convert(_f)', { _f: fid }))); await saveFile(r.name, E.py.FS.readFile(r.file)); }
-    catch (e) { console.error(e); toast('That export could not be converted.'); }
+    catch (e) { console.error(e); toast(why(e, 'That export could not be converted.')); }
   }
   // ---------- data checks, location names, cost columns
   function renderFlags() {
@@ -1744,7 +1765,7 @@ table.data tbody tr:hover td { background: var(--panel-2) }
     if (!S.data || !rowsInView().length) { toast('Nothing to export with the current filters.'); return; }
     const sel = currentSel();
     try { const r = await busy('Building the Excel file…', async () => JSON.parse(py('explore.export(_x)', { _x: JSON.stringify(sel) })));
-      await saveFile(r.name, E.py.FS.readFile(r.file)); } catch (e) { console.error(e); toast('This view could not be exported.'); }
+      await saveFile(r.name, E.py.FS.readFile(r.file)); } catch (e) { console.error(e); toast(why(e, 'This view could not be exported.')); }
   };
   $('lvPeriod').onclick = () => show('merge');
 
@@ -1825,10 +1846,11 @@ table.data tbody tr:hover td { background: var(--panel-2) }
   $('mgGo').onclick = async () => {
     if (!mgSel().length) return;
     try { const r = await busy('Merging the exports into one report…', async () => JSON.parse(py('explore.period_report(_x)', { _x: JSON.stringify(mgSelJson()) })));
-      await saveFile(r.name, E.py.FS.readFile(r.file)); toast('Merged report saved: ' + r.name); } catch (e) { console.error(e); toast('The merged report could not be built.'); }
+      await saveFile(r.name, E.py.FS.readFile(r.file)); toast('Merged report saved: ' + r.name); } catch (e) { console.error(e); toast(why(e, 'The merged report could not be built.')); }
   };
   $('mgPdf').onclick = async () => {
     const sel = mgSel(); if (!sel.length) return;
+    const bad = badFiles(new Set(sel.map((f) => f.id))); if (bad.length) { toast(blockedMsg(bad)); return; }
     try { const out = await busy('Building the PDF…', async () => {
         const ids = new Set(sel.map((f) => f.id)); const rows = rowsInView({ fids: ids, ignoreSearch: true });
         const story = JSON.parse(py('explore.story_json(_x)', { _x: JSON.stringify(mgSelJson()) }));
@@ -1839,6 +1861,7 @@ table.data tbody tr:hover td { background: var(--panel-2) }
       await saveFile(out.name, out.bytes); } catch (e) { console.error(e); toast('The PDF could not be built.'); }
   };
   $('lvPdf').onclick = async () => { if (!S.data || !rowsInView().length) { toast('Nothing to export with the current filters.'); return; }
+    { const bad = badFiles(curFids()); if (bad.length) { toast(blockedMsg(bad)); return; } }
     try { const { name, bytes } = await busy('Building the PDF…', async () => pdfLive()); await saveFile(name, bytes); } catch (e) { console.error(e); toast('The PDF could not be built.'); } };
 
   // ================================================================ PDF (vector, built from what's on screen)
@@ -2277,7 +2300,9 @@ table.data tbody tr:hover td { background: var(--panel-2) }
               const data = JSON.parse(py('explore.load(_s, None, None, _m, _rc)', { _s: JSON.stringify(sc), _m: JSON.stringify(S.mapping), _rc: JSON.stringify(S.rcmap) }));
               if (this.opts.history) { const h = JSON.parse(py('explore.history_records()')); const recs = h.records.filter((r) => r.reconciled).map((r) => { const o = Object.assign({}, r); delete o.reconciled; o.id = recId(o); return o; });
                 if (recs.length) { await Store.upsert(recs); await refreshHistory(); } }
-              if (this.opts.pdf && data.rows.length) {
+              const badA = data.files.filter((f) => !f.reconciled);
+              if (this.opts.pdf && badA.length) this.addLog('Not built', `Sales_Summary_${day}.pdf`, 'error', `${badA[0].name} doesn’t match the register (items ${money(badA[0].sales)}${badA[0].pos_subtotal != null ? ', register ' + money(badA[0].pos_subtotal) : ''}).`);
+              else if (this.opts.pdf && data.rows.length) {
                 const st = JSON.parse(py('explore.story_json(_x)', { _x: JSON.stringify({ targets: Targets.get() }) }));
                 const out = pdfReport({ title: 'Daily Sales Summary', sub: `${dLabel(day)}   |   ${plural(data.locations.length, 'location')}`, rows: data.rows, files: data.files, story: st, flags: data.flags, watch: [...Watch.get()], fileName: `Sales_Summary_${day}.pdf` });
                 await this.saveOut(day.slice(0, 7), out.name, out.bytes); built++; this.addLog('Built', out.name, 'ok', 'PDF summary');
