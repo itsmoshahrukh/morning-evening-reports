@@ -23,7 +23,8 @@ across every report just built. Every Excel workbook also has an **Item Search**
 and every matching item is listed with its sales, units, average price and location.
 
 **Merge reports** – open *Merge reports* in the sidebar, drop any number of exports (Week 1, Week 2…), tick the ones
-you want and click *Merge into one Excel report* (or *PDF summary*). Each export goes into the month that holds most of its days (Sep W1, Sep W2, Oct W1…);
+you want and click *Merge into one Excel report* (or *PDF summary*). Every Excel and PDF the app makes carries its source data, so
+merged or single reports can be dropped back in later, mixed with raw exports and other reports; an export that appears twice is counted once. Each export goes into the month that holds most of its days (Sep W1, Sep W2, Oct W1…);
 weeks that cross a month are marked. Includes trends, location × period and item × period tables, and movers.
 
 **Targets** – set a monthly budget per location or in total; the app spreads it over the Monday–Friday trading days

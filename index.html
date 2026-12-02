@@ -663,6 +663,7 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
             <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>Item Sales Summary with Cost</b>, which carries the POS cost and margin.</span></li>
             <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>Your own cost list</b> (.xlsx, .xls or .csv), matched by item number or name.</span></li>
             <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>PDF exports</b> of the same Transact reports, converted to Excel on the spot.</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>Reports made here</b>: any Excel or PDF this app built, merged or not, opens again with every line.</span></li>
             <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>Blue Wall, Harvest, all cafes, Mullins</b> and any new location or revenue center. Mix them freely.</span></li>
           </ul>
           <label class="toggle"><input type="checkbox" id="lvRemember" checked> Remember each day for forecasting</label>
@@ -803,7 +804,7 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
       </div>
       <label class="card2 mgdrop" id="mgDrop" for="mgIn">
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="22" height="28" rx="3"/><rect x="17" y="14" width="22" height="28" rx="3"/><path d="M23 28h10M28 23v10"/></svg>
-        <span><b>Drop your weekly exports here</b>Week 1, Week 2 and so on, from one month or several. Excel, CSV or PDF. They stay on this device.</span>
+        <span><b>Drop your weekly exports here</b>Week 1, Week 2 and so on, or reports you merged before (Excel or PDF from this app). Mix them freely: an export that appears twice is counted once.</span>
       </label>
       <div class="mggrid" id="mgBody" hidden>
         <div class="card2 mgtimeline">
@@ -912,7 +913,7 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="busy" id="busy" hidden><div><span class="spin"></span><span id="busyTxt">Working…</span></div></div>
 
-<script>window.__PAGE_VER = '2026.12.02-3c0091';</script>
+<script>window.__PAGE_VER = '2026.12.02-934027';</script>
 <script src="lib/chart.umd.js"></script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="py/pyodide.js"></script>
@@ -1345,8 +1346,17 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
     for (const f of todo) { f.path = '/tmp/lv/' + f.id + '.' + f.ext; E.py.FS.writeFile(f.path, f.bytes); }
     if (todo.some((f) => f.ext === 'pdf')) await busy('Getting the PDF reader ready (first PDF only)…', () => window.__ensurePdf());
     const cls = JSON.parse(py('explore.classify(_p)', { _p: JSON.stringify(todo.map((f) => ({ path: f.path, name: f.name }))) }));
+    let unpacked = 0;
     cls.forEach((c, i) => { const f = todo[i]; f.kind = c.kind; f.label = c.label; f.detail = c.detail;
-      if (c.kind === 'pos') S.files.push(f); else if (c.kind === 'cost_list') { S.cost = f; S.costOverride = null; } else S.bad.push(f); });
+      if (c.kind === 'pos') S.files.push(f);
+      else if (c.kind === 'bundle') {
+        // a report this app made: take back the exports it was built from
+        try { const parts = JSON.parse(py('explore.unbundle(_p, _o)', { _p: f.path, _o: '/tmp/lv/b' + f.id }));
+          for (const pt of parts) { S.files.push({ id: 'f' + (S.seq++), name: pt.name, ext: 'json', path: pt.path, kind: 'pos', label: pt.label, detail: pt.detail, from: f.name }); unpacked++; } }
+        catch (e) { f.label = why(e, 'This report could not be opened.'); S.bad.push(f); }
+      }
+      else if (c.kind === 'cost_list') { S.cost = f; S.costOverride = null; } else S.bad.push(f); });
+    if (unpacked) toast(`Opened ${plural(unpacked, 'export')} from the report${cls.filter((c) => c.kind === 'bundle').length > 1 ? 's' : ''}. Any export already loaded is counted once.`);
     if (cls.some((c) => c.kind === 'unknown')) toast('Some files weren’t recognised as Transact exports or cost lists.');
     await reload();
   }
@@ -1445,7 +1455,7 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
     for (const f of sorted) { const i = byName.get(f.name);
       if (months.size > 1 && i && i.month_label !== lastM) { lastM = i.month_label; const n = sorted.filter((g) => byName.get(g.name)?.month_label === lastM).length;
         box.append(el('span', 'mlabel', `${lastM} · ${plural(n, 'export')}`)); }
-      const kind = (f.ext === 'pdf' ? 'pdf · ' : '') + (/with Cost/.test(f.detail || '') ? 'with cost' : 'sales');
+      const kind = f.ext === 'json' ? 'from report' : (f.ext === 'pdf' ? 'pdf · ' : '') + (/with Cost/.test(f.detail || '') ? 'with cost' : 'sales');
       const rcs = i && new Set(S.data.files.map((x) => x.rc)).size > 1 ? i.rc + ' · ' : '';
       const wk = i && i.day !== i.end ? `${i.week_label}${i.crosses ? '*' : ''} · ` : '';
       const c = chip(f, kind, i ? `${rcs}${wk}${i.label} · ${money0(i.sales)}` : f.label, async () => { S.files = S.files.filter((g) => g !== f); await reload(); }, i && !i.reconciled, i ? i.id : undefined);
@@ -2013,7 +2023,7 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
         const story = JSON.parse(py('explore.story_json(_x)', { _x: JSON.stringify(mgSelJson()) }));
         const d0 = sel[0].day, d1 = sel.reduce((a, f) => (f.end > a ? f.end : a), sel[0].end);
         const kind = new Set(sel.map((f) => f.year)).size > 1 ? 'Yearly' : new Set(sel.map((f) => f.month)).size > 1 ? 'Monthly' : 'Weekly';
-        return pdfReport({ title: `${kind} Sales Report`, sub: `${plural(sel.length, 'export')} merged   |   ${periodText(sel)}`, rows, files: S.data.files, base: null, baseLabel: '', story,
+        return pdfReport({ title: `${kind} Sales Report`, sub: `${plural(sel.length, 'export')} merged   |   ${periodText(sel)}`, rows, files: S.data.files, base: null, baseLabel: '', story, bundle: py('explore.bundle_b64(_f)', { _f: JSON.stringify([...ids]) }),
           flags: S.data.flags, watch: [...Watch.get()], cmpHist: null, fileName: `${kind}_Sales_Report_${d0}_to_${d1}.pdf` }); });
       await saveFile(out.name, out.bytes); } catch (e) { console.error(e); toast('The PDF could not be built.'); }
   };
@@ -2057,7 +2067,8 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
       P.y += 16; };
     P.para = (t, color = [106, 111, 120], size = 8.5) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(size); doc.setTextColor(...color);
       const lines = doc.splitTextToSize(asc(t), W - 2 * M); P.need(lines.length * (size + 3) + 4); doc.text(lines, M, P.y); P.y += lines.length * (size + 3) + 6; };
-    P.finish = (name) => { const n = doc.getNumberOfPages(); for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(150, 154, 160);
+    P.finish = (name, bundle) => { if (bundle) { try { doc.addMetadata(bundle, 'https://sales-report-studio.app/source'); } catch (e) { console.warn('source data not embedded', e); } }
+      const n = doc.getNumberOfPages(); for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(150, 154, 160);
       doc.text(`Page ${i} of ${n}`, W - M, H - 22, { align: 'right' }); doc.text('Sales Report Studio', M, H - 22); }
       return { name, bytes: new Uint8Array(doc.output('arraybuffer')) }; };
     return P;
@@ -2175,7 +2186,7 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
     const fl = ctx.flags || [];
     if (!fl.length) P.para('Every export ties to its register totals, with no duplicates, overlaps or cost problems found.', [31, 138, 91]);
     else fl.slice(0, 8).forEach((f) => P.para(`${{ error: 'FIX FIRST', warning: 'CHECK', info: 'FYI' }[f.level]}  ${f.area}: ${f.text}`, f.level === 'error' ? [196, 69, 47] : [106, 111, 120]));
-    return P.finish(ctx.fileName);
+    return P.finish(ctx.fileName, ctx.bundle);
   }
   function pdfLive() {
     const rows = rowsInView(); const fs = [...new Set(rows.map((r) => r[0]))].map(fileById).sort((a, b) => a.sort.localeCompare(b.sort));
@@ -2186,7 +2197,8 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
     const story = S.story || JSON.parse(py('explore.story_json(_x)', { _x: JSON.stringify(currentSel()) }));
     const d0 = fs[0].day, d1 = fs.reduce((a, f) => (f.end > a ? f.end : a), fs[0].end);
     const ci = !S.cmp && !S.q ? compareInfo() : null;
-    return pdfReport({ title: S.q ? `Search: "${S.q.trim()}"` : (new Set(fs.map((f) => f.month)).size > 1 ? 'Sales Report' : 'Sales Summary'), sub: `${periodText(fs)}   |   ${locTxt}${rcTxt}`,
+    const bundle = py('explore.bundle_b64(_f)', { _f: JSON.stringify(fs.map((f) => f.id)) });
+    return pdfReport({ bundle, title: S.q ? `Search: "${S.q.trim()}"` : (new Set(fs.map((f) => f.month)).size > 1 ? 'Sales Report' : 'Sales Summary'), sub: `${periodText(fs)}   |   ${locTxt}${rcTxt}`,
       rows, files: S.data.files, base: baseRows(), baseLabel: S.cmp?.label, story, flags: S.data.flags, watch: [...Watch.get()],
       cmpHist: ci ? { sales: ci.sales, label: dLabel(ci.date) } : null,
       fileName: (S.q ? `Search_${S.q.trim().replace(/[^A-Za-z0-9]+/g, '_').slice(0, 30)}_` : 'Sales_Summary_') + d0 + (d1 !== d0 ? '_to_' + d1 : '') + '.pdf' });
@@ -2462,7 +2474,7 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
               if (this.opts.pdf && badA.length) this.addLog('Not built', `Sales_Summary_${day}.pdf`, 'error', `${badA[0].name} doesn’t match the register (items ${money(badA[0].sales)}${badA[0].pos_subtotal != null ? ', register ' + money(badA[0].pos_subtotal) : ''}).`);
               else if (this.opts.pdf && data.rows.length) {
                 const st = JSON.parse(py('explore.story_json(_x)', { _x: JSON.stringify({ targets: Targets.get() }) }));
-                const out = pdfReport({ title: 'Daily Sales Summary', sub: `${dLabel(day)}   |   ${plural(data.locations.length, 'location')}`, rows: data.rows, files: data.files, story: st, flags: data.flags, watch: [...Watch.get()], fileName: `Sales_Summary_${day}.pdf` });
+                const out = pdfReport({ bundle: py('explore.bundle_b64()'), title: 'Daily Sales Summary', sub: `${dLabel(day)}   |   ${plural(data.locations.length, 'location')}`, rows: data.rows, files: data.files, story: st, flags: data.flags, watch: [...Watch.get()], fileName: `Sales_Summary_${day}.pdf` });
                 await this.saveOut(day.slice(0, 7), out.name, out.bytes); built++; this.addLog('Built', out.name, 'ok', 'PDF summary');
               }
             }
