@@ -182,7 +182,8 @@ input.text:focus, select.text:focus { outline: 2px solid var(--teal); outline-of
 .seg { max-width: 100%; display: inline-flex; flex-wrap: wrap; background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 3px; gap: 2px }
 .seg button { background: none; border: 0; padding: 5px 10px; border-radius: 7px; font-size: .82rem; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap }
 .seg button[aria-pressed="true"] { background: var(--panel); color: var(--teal); box-shadow: 0 1px 2px rgba(0,0,0,.08) }
-.seg button:disabled { opacity: .4; cursor: not-allowed }
+.seg button:disabled, .seg button.off { opacity: .45; cursor: help }
+.seg button.off:hover { opacity: .8 }
 .search { position: relative; flex: 1 1 260px; min-width: 0 }
 .search input { font: inherit; font-size: .93rem; width: 100%; padding: 9px 12px 9px 36px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2); color: var(--ink) }
 .search input:focus { outline: 2px solid var(--teal); border-color: transparent; background: var(--panel) }
@@ -471,6 +472,8 @@ table.data th, .mini th { font-size: .78rem; font-weight: 600 }
 .kpi::before { display: none }
 .kpi { padding: 14px 16px }
 .kpi b { font-size: 1.5rem; font-weight: 600; letter-spacing: -.01em; margin-top: 2px }
+.kpi { container-type: inline-size }
+.kpi:not(.off):not(.txt) b { white-space: nowrap; overflow-wrap: normal; font-size: clamp(1rem, 14.5cqi, 1.5rem) }
 .kpi.txt b { font-size: 1rem }
 
 /* story reads like a report paragraph */
@@ -913,7 +916,7 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="busy" id="busy" hidden><div><span class="spin"></span><span id="busyTxt">Working…</span></div></div>
 
-<script>window.__PAGE_VER = '2026.12.15-c60add';</script>
+<script>window.__PAGE_VER = '2026.12.15-901d3c';</script>
 <script src="lib/chart.umd.js"></script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="py/pyodide.js"></script>
@@ -1229,6 +1232,10 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
 
   // ---------------------------------------------------------------- small UI helpers
   let toastT;
+  function costHelp() {
+    toast('This export has no costs, so Cost, Profit and Margin are off. Add a cost list (your CPOS item export works) or run Transact’s “Item Sales Summary with Cost”, and drop it in with your sales file.', 9000);
+    const p = document.getElementById('lvIn'); if (p && !$('view-live').hidden) setTimeout(() => p.click(), 400);
+  }
   function toast(msg, ms = 3200) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ms); }
   async function busy(msg, fn) { $('busyTxt').textContent = msg; $('busy').hidden = false; await new Promise((r) => setTimeout(r, 30));
     try { return await fn(); } finally { $('busy').hidden = true; } }
@@ -1495,7 +1502,11 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
   }
   function seg(box, items, cur, fn, disabledFn) {
     box.replaceChildren(...items.map(([k, lab]) => { const b = el('button', '', lab); b.type = 'button'; b.setAttribute('aria-pressed', String(cur === k));
-      if (disabledFn && disabledFn(k)) { b.disabled = true; b.title = 'Add a cost list or a “with Cost” export to use this'; }
+      if (disabledFn && disabledFn(k)) {
+        b.classList.add('off'); b.setAttribute('aria-disabled', 'true');
+        b.title = 'Needs costs: add your cost list or a “with Cost” export';
+        b.onclick = () => costHelp(); return b;
+      }
       b.onclick = () => fn(k); return b; }));
   }
   function locMatches() { const f = $('fbLocFind').value.trim().toLowerCase(); return S.data.locations.filter((l) => !f || l.name.toLowerCase().includes(f) || l.cats.some((c) => c.toLowerCase().includes(f)) || venueOf(l.name).toLowerCase().includes(f)); }
@@ -1659,7 +1670,7 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
       k('Avg price', money(t.avg), 'sales ÷ units', 'alt'), k('Add-on sales', money(t.addon), t.sales ? pct(t.addon / t.sales) + ' of sales' : '', 'alt')];
     if (hasCost) cards.push(k('Cost', money(t.cost), t.costed ? pct(t.cost / t.costed) + ' of costed sales' : '', 'cost'), k('Gross profit', money(t.profit), '', 'cost'),
       k('Margin', t.margin === null ? '–' : pct(t.margin), `${pct(t.coverage)} of sales have a cost`, 'cost'));
-    else cards.push(k('Cost & margin', 'Add a cost list or a “with Cost” export', '', 'cost off'));
+    else { const c_ = k('Cost & margin', 'Add costs', 'Click to add a cost list or a “with Cost” export', 'cost off'); c_.style.cursor = 'pointer'; c_.onclick = costHelp; c_.title = 'Add costs'; cards.push(c_); }
     const tg = targetFor(rows);
     if (tg) cards.push(k('vs target', pct(t.sales / tg), `${t.sales >= tg ? 'ahead by ' : 'short by '}${money0(Math.abs(t.sales - tg))} of ${money0(tg)}`, 'cost', t.sales >= tg ? 'up' : 'down'));
     $('lvKpis').replaceChildren(...cards); countUp($('lvKpis'));
