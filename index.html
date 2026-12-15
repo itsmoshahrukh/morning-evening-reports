@@ -913,7 +913,7 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="busy" id="busy" hidden><div><span class="spin"></span><span id="busyTxt">Working…</span></div></div>
 
-<script>window.__PAGE_VER = '2026.12.15-3effde';</script>
+<script>window.__PAGE_VER = '2026.12.15-c60add';</script>
 <script src="lib/chart.umd.js"></script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="py/pyodide.js"></script>
@@ -2559,6 +2559,41 @@ table.data td .bar { background: var(--teal); opacity: .5; border-radius: 4px }
   })();
   document.addEventListener('engine-ready', async () => { E = window.__engine; await intake(); if (!$('view-forecast').hidden) fcStatus(); Auto.render(); if (Auto.dir && Auto.granted) Auto.run(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (S.data) renderView(); if (FC) renderForecast(); });
+
+  // ---- tell people when a newer version has been published while this tab was open
+  (function updateWatch() {
+    const mine = window.__PAGE_VER || '';
+    if (!mine || !window.fetch) return;
+    let shown = false, last = 0;
+    async function check() {
+      if (shown || Date.now() - last < 60000) return;
+      last = Date.now();
+      try {
+        const r = await fetch('index.html?v=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) return;
+        const m = (await r.text()).match(/__PAGE_VER\s*=\s*['"]([^'"]+)['"]/);
+        if (m && m[1] && m[1] !== mine) show(m[1]);
+      } catch (e) { /* offline: try again later */ }
+    }
+    function show(v) {
+      shown = true;
+      const bar = document.createElement('div');
+      bar.setAttribute('role', 'status');
+      bar.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;gap:14px;align-items:center;' +
+        'background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px;max-width:min(640px,92vw)';
+      const t = document.createElement('span');
+      t.textContent = `A newer version of Sales Report Studio is out (${v}). Reload to use it. Files you've added will need adding again.`;
+      const b = document.createElement('button');
+      b.textContent = 'Reload now'; b.className = 'btn';
+      b.style.cssText = 'white-space:nowrap;background:var(--bg);color:var(--ink);border:0;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer';
+      b.onclick = () => location.reload();
+      bar.append(t, b); document.body.appendChild(bar);
+    }
+    setTimeout(check, 15000);
+    setInterval(check, 5 * 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+    window.addEventListener('focus', check);
+  })();
 })();
 </script>
 
